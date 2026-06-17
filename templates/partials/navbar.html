@@ -1,0 +1,142 @@
+{% load static %}
+<nav class="logix-nav" id="logix-nav">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <a href="{% url 'core:home' %}" class="nav-logo">
+      <div class="logo-mark">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,2 30,26 2,26" fill="none" stroke="#C0C0C0" stroke-width="1.5"/>
+          <polygon points="16,8 26,24 6,24" fill="#C0C0C0" opacity="0.15"/>
+          <line x1="16" y1="2" x2="16" y2="26" stroke="#C0C0C0" stroke-width="1"/>
+        </svg>
+      </div>
+      <span class="logo-text">LOGIX</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{% url 'core:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Bosh Sahifa</a></li>
+      <li><a href="{% url 'content:about' %}" class="nav-link {% if 'about' in request.path %}active{% endif %}">Biz Haqimizda</a></li>
+      <li><a href="{% url 'content:services' %}" class="nav-link {% if 'services' in request.path %}active{% endif %}">Xizmatlar</a></li>
+      <li><a href="{% url 'shipments:cargo_list' %}" class="nav-link {% if 'cargo' in request.path %}active{% endif %}">Yuklar Bozori</a></li>
+      <li><a href="{% url 'shipments:tracking' %}" class="nav-link {% if 'track' in request.path %}active{% endif %}">Yukni Kuzatish</a></li>
+      <li><a href="{% url 'shipments:calculator' %}" class="nav-link {% if 'calculator' in request.path %}active{% endif %}">Narx Hisob</a></li>
+      <li><a href="{% url 'content:news' %}" class="nav-link {% if 'news' in request.path %}active{% endif %}">Yangiliklar</a></li>
+      <li><a href="{% url 'content:contact' %}" class="nav-link {% if 'contact' in request.path %}active{% endif %}">Aloqa</a></li>
+    </ul>
+
+    <!-- Nav Actions -->
+    <div class="nav-actions">
+      {% if user.is_authenticated %}
+        <!-- Notifications Bell -->
+        <div class="nav-notification-wrap">
+          <button class="nav-icon-btn" id="notif-toggle">
+            <i class="bi bi-bell"></i>
+            {% if unread_notifications_count > 0 %}
+            <span class="notif-badge">{{ unread_notifications_count }}</span>
+            {% endif %}
+          </button>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-header"><span>Bildirishnomalar</span></div>
+            <div class="notif-list">
+              {% for notif in recent_notifications %}
+              <div class="notif-item {% if not notif.is_read %}unread{% endif %}">
+                <div class="notif-icon notif-{{ notif.notification_type|lower }}">
+                  <i class="bi bi-{% if notif.notification_type == 'SHIPMENT' %}truck{% elif notif.notification_type == 'PAYMENT' %}credit-card{% else %}info-circle{% endif %}"></i>
+                </div>
+                <div class="notif-content">
+                  <p class="notif-title">{{ notif.title }}</p>
+                  <p class="notif-time">{{ notif.created_at|timesince }} oldin</p>
+                </div>
+              </div>
+              {% empty %}
+              <div class="notif-empty"><i class="bi bi-bell-slash"></i><p>Yangi bildirishnomalar yo'q</p></div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- User Menu -->
+        <div class="nav-user-wrap">
+          <button class="nav-user-btn" id="user-menu-toggle">
+            {% if user.profile.avatar %}
+              <img src="{{ user.profile.avatar.url }}" alt="{{ user.get_full_name }}" class="nav-avatar" />
+            {% else %}
+              <div class="nav-avatar-placeholder"><i class="bi bi-person"></i></div>
+            {% endif %}
+            <span class="nav-username">{{ user.first_name|default:user.username }}</span>
+            <i class="bi bi-chevron-down nav-chevron"></i>
+          </button>
+          <div class="user-dropdown" id="user-dropdown">
+            <div class="user-dropdown-header">
+              <p class="user-name">{{ user.get_full_name|default:user.username }}</p>
+              <p class="user-role">
+                {% if user.profile.role == 'driver' %}Haydovchi
+                {% elif user.is_staff or user.profile.role == 'admin' %}Administrator
+                {% else %}Mijoz{% endif %}
+              </p>
+            </div>
+            <ul class="user-dropdown-links">
+              {% if user.profile.role == 'driver' %}
+              <li><a href="{% url 'dashboard:driver' %}"><i class="bi bi-speedometer2"></i> Haydovchi Kabineti</a></li>
+              {% elif user.is_staff or user.profile.role == 'admin' %}
+              <li><a href="{% url 'dashboard:admin' %}"><i class="bi bi-grid-3x3-gap"></i> Admin Kabineti</a></li>
+              {% else %}
+              <li><a href="{% url 'dashboard:customer' %}"><i class="bi bi-speedometer2"></i> Shaxsiy Kabinet</a></li>
+              {% endif %}
+              <li><a href="{% url 'shipments:cargo_create' %}"><i class="bi bi-cloud-upload"></i> Yuk Joylashtirish</a></li>
+              <li><a href="{% url 'shipments:my_cargo' %}"><i class="bi bi-box-seam"></i> Mening Yuklarim</a></li>
+              <li><a href="{% url 'shipments:create' %}"><i class="bi bi-plus-circle"></i> Yangi Buyurtma</a></li>
+              <li><a href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i> Profil Sozlamalari</a></li>
+              <li class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'accounts:logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="dropdown-logout"><i class="bi bi-box-arrow-right"></i> Chiqish</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        </div>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn-nav-login">Kirish</a>
+        <a href="{% url 'accounts:register' %}" class="btn-nav-register">Boshlash</a>
+      {% endif %}
+
+      <!-- Mobile Toggle -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-nav-overlay" id="mobile-overlay">
+  <div class="mobile-nav-panel">
+    <div class="mobile-nav-header">
+      <span class="logo-text">LOGIX</span>
+      <button class="mobile-nav-close" id="mobile-nav-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="{% url 'core:home' %}">Bosh Sahifa</a></li>
+      <li><a href="{% url 'content:about' %}">Biz Haqimizda</a></li>
+      <li><a href="{% url 'content:services' %}">Xizmatlar</a></li>
+      <li><a href="{% url 'shipments:cargo_list' %}">Yuklar Bozori</a></li>
+      <li><a href="{% url 'shipments:tracking' %}">Yukni Kuzatish</a></li>
+      <li><a href="{% url 'shipments:calculator' %}">Narx Hisob</a></li>
+      <li><a href="{% url 'content:news' %}">Yangiliklar</a></li>
+      <li><a href="{% url 'content:contact' %}">Aloqa</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard:customer' %}" class="btn-primary-full">Kabinet</a>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn-secondary-full">Kirish</a>
+        <a href="{% url 'accounts:register' %}" class="btn-primary-full">Boshlash</a>
+      {% endif %}
+    </div>
+  </div>
+</div>

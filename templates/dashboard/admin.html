@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block body_class %}dashboard-page admin-dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+  <!-- Admin Sidebar -->
+  <aside class="dashboard-sidebar dashboard-sidebar--admin" id="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand"><span class="logo-text">LOGIX</span><span class="sidebar-admin-tag">ADMIN</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-nav-group">Analytics</p>
+      <ul>
+        <li class="active"><a href="{% url 'dashboard:admin' %}"><i class="bi bi-grid-3x3-gap"></i><span>Overview</span></a></li>
+        <li><a href="#revenue"><i class="bi bi-bar-chart-line"></i><span>Revenue</span></a></li>
+        <li><a href="#shipments"><i class="bi bi-box-seam"></i><span>Shipments</span></a></li>
+      </ul>
+      <p class="sidebar-nav-group">Management</p>
+      <ul>
+        <li><a href="#orders"><i class="bi bi-receipt"></i><span>Orders</span></a></li>
+        <li><a href="#customers"><i class="bi bi-people"></i><span>Customers</span></a></li>
+        <li><a href="#drivers"><i class="bi bi-person-badge"></i><span>Drivers</span></a></li>
+        <li><a href="#contacts"><i class="bi bi-envelope"></i><span>Contacts <span class="sidebar-badge">{{ stats.new_contacts }}</span></span></a></li>
+        <li><a href="#activity"><i class="bi bi-activity"></i><span>Activity Log</span></a></li>
+      </ul>
+      <p class="sidebar-nav-group">System</p>
+      <ul>
+        <li><a href="/admin/"><i class="bi bi-gear"></i><span>Django Admin</span></a></li>
+        <li><a href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i><span>My Profile</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-logout-btn"><i class="bi bi-box-arrow-right"></i> Chiqish</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <!-- Top Bar -->
+    <div class="dashboard-topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-title">
+        <h1 class="dashboard-page-title">Admin Control Center</h1>
+        <p class="dashboard-breadcrumb">Logged in as <strong>{{ user.get_full_name|default:user.username }}</strong></p>
+      </div>
+      <div class="topbar-actions">
+        <a href="{% url 'shipments:create' %}" class="btn-dashboard-primary"><i class="bi bi-plus-lg"></i> New Shipment</a>
+      </div>
+    </div>
+
+    <!-- KPI Stats -->
+    <div class="admin-stats-grid">
+      <div class="admin-kpi-card glass-card" data-gsap="fade-up" data-delay="0">
+        <div class="kpi-icon kpi-gold"><i class="bi bi-currency-dollar"></i></div>
+        <div class="kpi-body">
+          <p class="kpi-value">${{ stats.total_revenue|floatformat:0|intcomma }}</p>
+          <p class="kpi-label">Total Revenue</p>
+          <p class="kpi-sub">+${{ stats.monthly_revenue|floatformat:0|intcomma }} this month</p>
+        </div>
+      </div>
+      <div class="admin-kpi-card glass-card" data-gsap="fade-up" data-delay="0.05">
+        <div class="kpi-icon kpi-blue"><i class="bi bi-receipt"></i></div>
+        <div class="kpi-body">
+          <p class="kpi-value">{{ stats.total_orders }}</p>
+          <p class="kpi-label">Total Orders</p>
+          <p class="kpi-sub">{{ stats.pending_orders }} pending</p>
+        </div>
+      </div>
+      <div class="admin-kpi-card glass-card" data-gsap="fade-up" data-delay="0.1">
+        <div class="kpi-icon kpi-green"><i class="bi bi-truck"></i></div>
+        <div class="kpi-body">
+          <p class="kpi-value">{{ stats.active_shipments }}</p>
+          <p class="kpi-label">Active Shipments</p>
+          <p class="kpi-sub">{{ stats.delivered_shipments }} delivered total</p>
+        </div>
+      </div>
+      <div class="admin-kpi-card glass-card" data-gsap="fade-up" data-delay="0.15">
+        <div class="kpi-icon kpi-silver"><i class="bi bi-people"></i></div>
+        <div class="kpi-body">
+          <p class="kpi-value">{{ stats.total_customers }}</p>
+          <p class="kpi-label">Customers</p>
+          <p class="kpi-sub">{{ stats.total_drivers }} drivers</p>
+        </div>
+      </div>
+      <div class="admin-kpi-card glass-card" data-gsap="fade-up" data-delay="0.2">
+        <div class="kpi-icon kpi-orange"><i class="bi bi-person-badge"></i></div>
+        <div class="kpi-body">
+          <p class="kpi-value">{{ stats.available_drivers }}</p>
+          <p class="kpi-label">Available Drivers</p>
+          <p class="kpi-sub">of {{ stats.total_drivers }} total</p>
+        </div>
+      </div>
+      <div class="admin-kpi-card glass-card" data-gsap="fade-up" data-delay="0.25">
+        <div class="kpi-icon kpi-red"><i class="bi bi-envelope"></i></div>
+        <div class="kpi-body">
+          <p class="kpi-value">{{ stats.new_contacts }}</p>
+          <p class="kpi-label">New Contacts</p>
+          <p class="kpi-sub">Awaiting response</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="admin-charts-row" id="revenue">
+      <!-- Revenue Chart -->
+      <div class="glass-card admin-chart-card" data-gsap="fade-up">
+        <div class="dash-section-header">
+          <h3><i class="bi bi-bar-chart-line"></i> Revenue — Last 7 Days</h3>
+        </div>
+        <div style="position:relative;height:280px;">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Shipment Status Doughnut -->
+      <div class="glass-card admin-chart-card" id="shipments" data-gsap="fade-up">
+        <div class="dash-section-header">
+          <h3><i class="bi bi-pie-chart"></i> Shipment Status</h3>
+        </div>
+        <div style="position:relative;height:280px;">
+          <canvas id="shipmentChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Management -->
+    <div class="dashboard-section glass-card" id="orders" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-receipt"></i> Recent Orders</h3>
+        <a href="/admin/shipments/order/" class="dash-section-link">Manage All</a>
+      </div>
+      <div class="orders-table-wrap">
+        <table class="logix-table">
+          <thead>
+            <tr>
+              <th>Order #</th><th>Customer</th><th>Service</th>
+              <th>Route</th><th>Total</th><th>Status</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td class="font-mono">{{ order.order_number }}</td>
+              <td>{{ order.customer.get_full_name|default:order.customer.username }}</td>
+              <td>{{ order.get_service_type_display }}</td>
+              <td>{{ order.pickup_city }} → {{ order.delivery_city }}</td>
+              <td>${{ order.total_price|floatformat:2 }}</td>
+              <td><span class="status-badge-sm status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+              <td>{{ order.created_at|date:"M d" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="table-empty">No orders yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top Customers & Drivers -->
+    <div class="dashboard-two-col">
+      <!-- Top Customers -->
+      <div class="glass-card" id="customers" data-gsap="fade-up">
+        <div class="dash-section-header">
+          <h3><i class="bi bi-people"></i> Top Customers</h3>
+          <a href="/admin/accounts/customer/" class="dash-section-link">Manage</a>
+        </div>
+        <div class="top-list">
+          {% for c in top_customers %}
+          <div class="top-list-item">
+            <div class="top-list-rank">{{ forloop.counter }}</div>
+            <div class="top-list-info">
+              <p class="top-list-name">{{ c.user.get_full_name|default:c.user.username }}</p>
+              <p class="top-list-sub">{{ c.get_loyalty_tier_display }} · {{ c.total_shipments }} shipments</p>
+            </div>
+            <div class="top-list-value">${{ c.total_spent|floatformat:0|intcomma }}</div>
+          </div>
+          {% empty %}
+          <div class="empty-state"><p>No customer data yet.</p></div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Top Drivers -->
+      <div class="glass-card" id="drivers" data-gsap="fade-up">
+        <div class="dash-section-header">
+          <h3><i class="bi bi-person-badge"></i> Top Drivers</h3>
+          <a href="/admin/accounts/driver/" class="dash-section-link">Manage</a>
+        </div>
+        <div class="top-list">
+          {% for d in top_drivers %}
+          <div class="top-list-item">
+            <div class="top-list-rank">{{ forloop.counter }}</div>
+            <div class="top-list-info">
+              <p class="top-list-name">{{ d.user.get_full_name }}</p>
+              <p class="top-list-sub">{{ d.employee_id }} · ★ {{ d.rating }}</p>
+            </div>
+            <div class="top-list-value">{{ d.total_deliveries }} del.</div>
+          </div>
+          {% empty %}
+          <div class="empty-state"><p>No driver data yet.</p></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Requests -->
+    {% if contact_requests %}
+    <div class="dashboard-section glass-card" id="contacts" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-envelope"></i> New Contact Requests</h3>
+        <a href="/admin/content/contactrequest/" class="dash-section-link">View All</a>
+      </div>
+      <div class="orders-table-wrap">
+        <table class="logix-table">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Company</th><th>Subject</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            {% for c in contact_requests %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>{{ c.email }}</td>
+              <td>{{ c.company|default:"—" }}</td>
+              <td>{{ c.get_subject_display }}</td>
+              <td>{{ c.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Activity Log -->
+    <div class="dashboard-section glass-card" id="activity" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-activity"></i> Activity Log</h3>
+        <a href="/admin/core/activitylog/" class="dash-section-link">View All</a>
+      </div>
+      <div class="activity-list">
+        {% for log in recent_activity %}
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-content">
+            <p class="activity-title">
+              <strong>{{ log.user.get_full_name|default:log.user.username|default:"System" }}</strong>
+              — {{ log.get_action_display }}
+            </p>
+            {% if log.description %}<p class="activity-loc">{{ log.description|truncatechars:100 }}</p>{% endif %}
+            <p class="activity-time">{{ log.created_at|timesince }} ago · {{ log.ip_address|default:"" }}</p>
+          </div>
+        </div>
+        {% empty %}
+        <div class="empty-state"><i class="bi bi-activity"></i><p>No activity logged yet.</p></div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+<script>
+const revenueData = {{ revenue_data|safe }};
+const shipmentStats = {{ shipment_stats|safe }};
+
+// Revenue bar chart
+if (document.getElementById('revenueChart')) {
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+      labels: revenueData.map(d => d.day),
+      datasets: [{
+        label: 'Revenue ($)',
+        data: revenueData.map(d => d.revenue),
+        backgroundColor: 'rgba(192,192,192,0.3)',
+        borderColor: '#C0C0C0',
+        borderWidth: 2,
+        borderRadius: 6,
+        hoverBackgroundColor: 'rgba(192,192,192,0.6)',
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#888' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+        y: { ticks: { color: '#888', callback: v => '$' + v }, grid: { color: 'rgba(255,255,255,0.05)' } },
+      }
+    }
+  });
+}
+
+// Shipment status doughnut
+if (document.getElementById('shipmentChart') && shipmentStats.length > 0) {
+  new Chart(document.getElementById('shipmentChart'), {
+    type: 'doughnut',
+    data: {
+      labels: shipmentStats.map(d => d.status.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())),
+      datasets: [{
+        data: shipmentStats.map(d => d.count),
+        backgroundColor: ['#C0C0C0','#888','#666','#444','#222','#fff','#aaa','#ddd','#555'],
+        borderColor: '#111', borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { color: '#C0C0C0', font: { family: 'Inter', size: 11 } } } }
+    }
+  });
+}
+
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+  document.getElementById('dashboard-sidebar').classList.toggle('open');
+});
+</script>
+{% endblock %}

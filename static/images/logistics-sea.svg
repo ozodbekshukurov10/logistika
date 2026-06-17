@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Konteyner kemasi">
+  <rect width="1200" height="800" fill="#07090c"/>
+  <path d="M0 510 C180 470 310 555 510 510 C740 460 900 520 1200 465 L1200 800 L0 800Z" fill="#111c26"/>
+  <path d="M0 585 C210 550 360 610 560 575 C790 532 980 590 1200 545" fill="none" stroke="#c0c0c0" stroke-width="5" opacity="0.22"/>
+  <g transform="translate(190 250)">
+    <path d="M0 260 H830 L760 360 H85 Z" fill="#d2d2d2"/>
+    <rect x="120" y="145" width="130" height="90" fill="#777"/>
+    <rect x="270" y="145" width="130" height="90" fill="#bbb"/>
+    <rect x="420" y="145" width="130" height="90" fill="#888"/>
+    <rect x="570" y="145" width="130" height="90" fill="#d7d7d7"/>
+    <rect x="220" y="50" width="130" height="90" fill="#a0a0a0"/>
+    <rect x="370" y="50" width="130" height="90" fill="#dadada"/>
+    <g stroke="#101010" stroke-width="3" opacity="0.45">
+      <path d="M145 145 V235M195 145 V235M295 145 V235M345 145 V235M445 145 V235M495 145 V235M595 145 V235M645 145 V235"/>
+      <path d="M245 50 V140M295 50 V140M395 50 V140M445 50 V140"/>
+    </g>
+  </g>
+</svg>

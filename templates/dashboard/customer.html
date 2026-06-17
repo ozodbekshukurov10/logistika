@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block body_class %}dashboard-page customer-dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar" id="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-user-avatar">
+        {% if user.profile.avatar %}
+          <img src="{{ user.profile.avatar.url }}" alt="{{ user.get_full_name }}" />
+        {% else %}
+          <div class="avatar-placeholder"><i class="bi bi-person"></i></div>
+        {% endif %}
+      </div>
+      <div class="sidebar-user-info">
+        <p class="sidebar-user-name">{{ user.get_full_name|default:user.username }}</p>
+        <p class="sidebar-user-role">
+          {% if user.customer_profile.loyalty_tier == 'platinum' %}
+            <i class="bi bi-diamond-fill" style="color:#E5E4E2;"></i>
+          {% elif user.customer_profile.loyalty_tier == 'gold' %}
+            <i class="bi bi-star-fill" style="color:#FFD700;"></i>
+          {% endif %}
+          {{ user.customer_profile.get_loyalty_tier_display|default:"Customer" }}
+        </p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="active"><a href="{% url 'dashboard:customer' %}"><i class="bi bi-speedometer2"></i><span>Umumiy</span></a></li>
+        <li><a href="{% url 'shipments:create' %}"><i class="bi bi-plus-circle"></i><span>Yangi buyurtma</span></a></li>
+        <li><a href="{% url 'shipments:tracking' %}"><i class="bi bi-search"></i><span>Yukni kuzatish</span></a></li>
+        <li><a href="#history" onclick="showTab('history')"><i class="bi bi-clock-history"></i><span>Tarix</span></a></li>
+        <li><a href="#payments" onclick="showTab('payments')"><i class="bi bi-credit-card"></i><span>To'lovlar</span></a></li>
+        <li><a href="#notifications" onclick="showTab('notifications')"><i class="bi bi-bell"></i><span>Bildirishnomalar{% if unread_notifications_count > 0 %}<span class="sidebar-badge">{{ unread_notifications_count }}</span>{% endif %}</span></a></li>
+        <li><a href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i><span>Profil</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-logout-btn"><i class="bi bi-box-arrow-right"></i> Chiqish</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Main Dashboard Content -->
+  <main class="dashboard-main">
+
+    <!-- Top Bar -->
+    <div class="dashboard-topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-title">
+        <h1 class="dashboard-page-title">Mijoz kabineti</h1>
+        <p class="dashboard-breadcrumb">Xush kelibsiz, <strong>{{ user.first_name|default:user.username }}</strong></p>
+      </div>
+      <div class="topbar-actions">
+        <a href="{% url 'shipments:create' %}" class="btn-dashboard-primary">
+          <i class="bi bi-plus-lg"></i> Yangi buyurtma
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="dashboard-stats-row">
+      <div class="dash-stat-card glass-card" data-gsap="fade-up" data-delay="0">
+        <div class="dash-stat-icon dash-stat-icon--blue"><i class="bi bi-box-seam"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.total_orders }}</p>
+          <p class="dash-stat-label">Jami buyurtmalar</p>
+        </div>
+      </div>
+      <div class="dash-stat-card glass-card" data-gsap="fade-up" data-delay="0.1">
+        <div class="dash-stat-icon dash-stat-icon--green"><i class="bi bi-truck"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.active }}</p>
+          <p class="dash-stat-label">Faol yuklar</p>
+        </div>
+      </div>
+      <div class="dash-stat-card glass-card" data-gsap="fade-up" data-delay="0.2">
+        <div class="dash-stat-icon dash-stat-icon--silver"><i class="bi bi-check-circle"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.delivered }}</p>
+          <p class="dash-stat-label">Yetkazilgan</p>
+        </div>
+      </div>
+      <div class="dash-stat-card glass-card" data-gsap="fade-up" data-delay="0.3">
+        <div class="dash-stat-icon dash-stat-icon--gold"><i class="bi bi-currency-dollar"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">${{ stats.total_spent|floatformat:0|intcomma }}</p>
+          <p class="dash-stat-label">Jami sarflangan</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Shipments -->
+    {% if active_shipments %}
+    <div class="dashboard-section glass-card" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-broadcast"></i> Faol yuklar</h3>
+        <a href="{% url 'shipments:tracking' %}" class="dash-section-link">Barchasini kuzatish</a>
+      </div>
+      <div class="active-shipments-list">
+        {% for s in active_shipments %}
+        <div class="active-shipment-item">
+          <div class="shipment-item-left">
+            <div class="shipment-icon shipment-icon--{{ s.order.service_type }}">
+              <i class="bi bi-{% if s.order.service_type == 'air' %}airplane{% elif s.order.service_type == 'sea' %}water{% elif s.order.service_type == 'rail' %}train-front{% else %}truck{% endif %}"></i>
+            </div>
+            <div class="shipment-item-info">
+              <p class="shipment-tracking-num">{{ s.tracking_number }}</p>
+              <p class="shipment-route">{{ s.order.pickup_city }} → {{ s.order.delivery_city }}</p>
+              <p class="shipment-weight">{{ s.order.weight_kg }} kg · {{ s.order.pieces }} dona</p>
+            </div>
+          </div>
+          <div class="shipment-item-right">
+            <div class="shipment-progress-mini">
+              <div class="progress-mini-fill" style="width:{{ s.get_status_percentage }}%"></div>
+            </div>
+            <span class="status-badge-sm status-{{ s.status }}">{{ s.get_status_display }}</span>
+            <a href="{% url 'shipments:tracking' %}?tracking_number={{ s.tracking_number }}" class="shipment-track-link">
+              <i class="bi bi-arrow-right-circle"></i>
+            </a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Charts & History Row -->
+    <div class="dashboard-two-col">
+
+      <!-- Shipment Status Chart -->
+      <div class="glass-card" data-gsap="fade-up">
+        <div class="dash-section-header">
+          <h3><i class="bi bi-pie-chart"></i> Yuk holati</h3>
+        </div>
+        <div style="position:relative;height:280px;">
+          <canvas id="shipmentStatusChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="glass-card" data-gsap="fade-up">
+        <div class="dash-section-header">
+          <h3><i class="bi bi-clock-history"></i> Oxirgi buyurtmalar</h3>
+        </div>
+        <div class="orders-table-wrap">
+          <table class="logix-table">
+            <thead>
+              <tr><th>Buyurtma</th><th>Yo'nalish</th><th>Summa</th><th>Holat</th></tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+              <tr>
+                <td class="font-mono">{{ order.order_number }}</td>
+                <td>{{ order.pickup_city }} → {{ order.delivery_city }}</td>
+                <td>${{ order.total_price|floatformat:2 }}</td>
+                <td><span class="status-badge-sm status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="4" class="table-empty">Buyurtmalar yo'q. <a href="{% url 'shipments:create' %}">Birinchi buyurtmani yaratish</a></td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payments -->
+    <div class="dashboard-section glass-card" id="payments" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-credit-card"></i> To'lov tarixi</h3>
+      </div>
+      <div class="orders-table-wrap">
+        <table class="logix-table">
+          <thead>
+            <tr><th>To'lov ID</th><th>Buyurtma</th><th>Summa</th><th>Usul</th><th>Holat</th><th>Sana</th></tr>
+          </thead>
+          <tbody>
+            {% for payment in payments %}
+            <tr>
+              <td class="font-mono">{{ payment.payment_id }}</td>
+              <td class="font-mono">{{ payment.order.order_number }}</td>
+              <td>${{ payment.amount|floatformat:2 }} {{ payment.currency }}</td>
+              <td>{{ payment.get_method_display }}</td>
+              <td><span class="status-badge-sm status-{{ payment.status }}">{{ payment.get_status_display }}</span></td>
+              <td>{{ payment.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="table-empty">To'lovlar yo'q.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="dashboard-section glass-card" id="notifications" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-bell"></i> Bildirishnomalar</h3>
+      </div>
+      <div class="notifications-list">
+        {% for notif in notifications %}
+        <div class="notif-list-item {% if not notif.is_read %}notif-unread{% endif %}">
+          <div class="notif-list-icon notif-{{ notif.notification_type|lower }}">
+            <i class="bi bi-{% if notif.notification_type == 'SHIPMENT' %}truck{% elif notif.notification_type == 'PAYMENT' %}credit-card{% elif notif.notification_type == 'SUCCESS' %}check-circle{% else %}info-circle{% endif %}"></i>
+          </div>
+          <div class="notif-list-content">
+            <p class="notif-list-title">{{ notif.title }}</p>
+            <p class="notif-list-msg">{{ notif.message }}</p>
+            <p class="notif-list-time">{{ notif.created_at|timesince }} oldin</p>
+          </div>
+        </div>
+        {% empty %}
+        <div class="notif-empty"><i class="bi bi-bell-slash"></i><p>Bildirishnomalar yo'q</p></div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+<script>
+const statusData = {{ status_data|safe }};
+const statusLabels = statusData.map(d => d.status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()));
+const statusCounts = statusData.map(d => d.count);
+
+if (document.getElementById('shipmentStatusChart') && statusData.length > 0) {
+  new Chart(document.getElementById('shipmentStatusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: statusLabels,
+      datasets: [{
+        data: statusCounts,
+        backgroundColor: ['#C0C0C0', '#888', '#666', '#444', '#222', '#fff', '#aaa', '#ddd', '#555'],
+        borderColor: '#111',
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { color: '#C0C0C0', font: { family: 'Inter', size: 11 } } }
+      }
+    }
+  });
+}
+
+// Sidebar toggle
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+  document.getElementById('dashboard-sidebar').classList.toggle('open');
+});
+
+function showTab(tab) {
+  document.getElementById(tab)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}auth-page login-page{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <!-- Interactive background visual -->
+  <div class="auth-bg">
+    <div class="auth-bg-overlay"></div>
+    <div class="auth-bg-content">
+      <div class="logo-mark" style="margin-bottom: 2rem;">
+        <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,2 30,26 2,26" fill="none" stroke="#C0C0C0" stroke-width="1.5"/>
+          <polygon points="16,8 26,24 6,24" fill="#C0C0C0" opacity="0.15"/>
+        </svg>
+      </div>
+      <h2 class="auth-bg-title">Logistika <br/><em>Aqlli Boshqaruv</em></h2>
+      <p class="auth-bg-text">Yuklarni boshqarish, kuzatish va LogiX tarmog'ida ishlash uchun tizimga kiring.</p>
+    </div>
+  </div>
+
+  <!-- Form Column -->
+  <div class="auth-form-container">
+    <div class="auth-form-card glass-card">
+      <div class="auth-form-header">
+        <a href="{% url 'core:home' %}" class="auth-back-link"><i class="bi bi-arrow-left"></i> Bosh sahifa</a>
+        <h1 class="auth-title">Xush kelibsiz</h1>
+        <p class="auth-subtitle">LogiX kabinetingizga kiring.</p>
+      </div>
+
+      {% if messages %}
+        <div class="auth-alerts">
+          {% for message in messages %}
+            <div class="logix-alert logix-alert-{{ message.tags }}">
+              <i class="bi bi-info-circle"></i>
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'accounts:login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" class="auth-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+          <label class="form-label" for="id_username">Foydalanuvchi nomi yoki Email *</label>
+          {{ form.username }}
+          {% if form.username.errors %}<span class="form-error">{{ form.username.errors.0 }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label class="form-label" for="id_password">Parol *</label>
+            <a href="#" class="forgot-pass-link">Unutdingizmi?</a>
+          </div>
+          {{ form.password }}
+          {% if form.password.errors %}<span class="form-error">{{ form.password.errors.0 }}</span>{% endif %}
+        </div>
+
+        <div class="form-group form-group--checkbox">
+          <label class="calc-checkbox-label">
+            {{ form.remember_me }}
+            <span>30 kun davomida eslab qol</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-calc-submit" style="width: 100%;">
+          <span>Kirish</span>
+          <i class="bi bi-box-arrow-in-right"></i>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>LogiXga yangimisiz? <a href="{% url 'accounts:register' %}" class="auth-link">Ro'yxatdan o'ting</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

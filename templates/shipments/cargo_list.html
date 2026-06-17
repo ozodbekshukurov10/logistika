@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}cargo-list-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-hero.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light">Yuklar bozori</div>
+    <h1 class="page-hero-title" data-gsap="headline">Yuklar <em>ro'yxati</em></h1>
+    <p class="page-hero-desc">Barcha faol yuk e'lonlarini ko'ring va taklif yuboring</p>
+  </div>
+</section>
+
+<section class="cargo-list-section section-padding">
+  <div class="container-xl">
+    {% if listings %}
+    <div class="cargo-grid" data-gsap="fade-up">
+      {% for listing in listings %}
+      <div class="cargo-card glass-card">
+        <div class="cargo-card-top">
+          <span class="cargo-type-badge cargo-type-{{ listing.cargo_type }}">{{ listing.get_cargo_type_display }}</span>
+          <span class="cargo-views"><i class="bi bi-eye"></i> {{ listing.views_count }}</span>
+        </div>
+        <h3 class="cargo-card-title">{{ listing.title }}</h3>
+        <p class="cargo-card-desc">{{ listing.description|truncatewords:20 }}</p>
+        <div class="cargo-card-route">
+          <span><i class="bi bi-geo-alt"></i> {{ listing.origin_city }}, {{ listing.origin_country }}</span>
+          <i class="bi bi-arrow-right"></i>
+          <span><i class="bi bi-geo-alt-fill"></i> {{ listing.destination_city }}, {{ listing.destination_country }}</span>
+        </div>
+        <div class="cargo-card-meta">
+          <span><i class="bi bi-box"></i> {{ listing.weight_kg }} kg</span>
+          {% if listing.budget_min or listing.budget_max %}
+          <span><i class="bi bi-cash-coin"></i>
+            {% if listing.budget_min %}{{ listing.budget_min }}{% endif %}
+            {% if listing.budget_max %} - {{ listing.budget_max }}{% endif %}
+            {{ listing.currency }}
+          </span>
+          {% endif %}
+        </div>
+        <div class="cargo-card-footer">
+          <span class="cargo-card-user"><i class="bi bi-person"></i> {{ listing.user.username }}</span>
+          <a href="{% url 'shipments:cargo_detail' listing.pk %}" class="btn-cargo-view"><i class="bi bi-eye"></i> Batafsil</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="cargo-empty glass-card" data-gsap="fade-up">
+      <i class="bi bi-inbox"></i>
+      <h3>Hozircha yuklar yo'q</h3>
+      <p>Hali hech qanday yuk e'loni joylashtirilmagan.</p>
+      {% if user.is_authenticated %}
+      <a href="{% url 'shipments:cargo_create' %}" class="btn-calc-submit"><i class="bi bi-plus-lg"></i> Birinchi yukni joylashtirish</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

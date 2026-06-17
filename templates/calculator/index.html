@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}calculator-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-warehouse.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light" data-gsap="fade-up">Tezkor hisob</div>
+    <h1 class="page-hero-title" data-gsap="headline">Narxlar <em>kalkulyatori</em></h1>
+    <p class="page-hero-sub" data-gsap="fade-up" data-delay="0.4">Bir necha soniyada yuk tashish narxini bilib oling.</p>
+  </div>
+</section>
+
+<section class="calculator-section section-padding">
+  <div class="container-xl">
+    <div class="calculator-grid">
+
+      <!-- Form -->
+      <div class="calculator-form-col" data-gsap="slide-right">
+        <div class="calculator-card glass-card">
+          <div class="calc-card-header">
+            <i class="bi bi-calculator"></i>
+            <h2>Yuk tashish narxini hisoblash</h2>
+            <p>Yuk ma'lumotlarini to'ldiring va tezkor narxni oling.</p>
+          </div>
+
+          <form method="post" action="{% url 'shipments:calculator' %}" id="calc-form">
+            {% csrf_token %}
+            <div class="calc-section-title">Yo'nalish</div>
+            <div class="calc-row">
+              <div class="calc-field">
+                <label class="calc-label"><i class="bi bi-geo-alt"></i> Jo'natish joyi</label>
+                {{ form.origin_city }}
+              </div>
+              <div class="calc-field">
+                <label class="calc-label"><i class="bi bi-geo-alt-fill"></i> Qabul qilish joyi</label>
+                {{ form.destination_city }}
+              </div>
+            </div>
+
+            <div class="calc-section-title">Xizmat turi</div>
+            <div class="calc-row">
+              <div class="calc-field">
+                <label class="calc-label">Xizmat turi</label>
+                {{ form.service_type }}
+              </div>
+              <div class="calc-field">
+                <label class="calc-label">Yetkazish tezligi</label>
+                {{ form.delivery_speed }}
+              </div>
+            </div>
+
+            <div class="calc-section-title">Yuk ma'lumotlari</div>
+            <div class="calc-row calc-row--3">
+              <div class="calc-field">
+                <label class="calc-label"><i class="bi bi-box"></i> Og'irlik (kg)</label>
+                {{ form.weight_kg }}
+              </div>
+              <div class="calc-field">
+                <label class="calc-label">Uzunlik (sm)</label>
+                {{ form.length_cm }}
+              </div>
+              <div class="calc-field">
+                <label class="calc-label">Kenglik (sm)</label>
+                {{ form.width_cm }}
+              </div>
+            </div>
+            <div class="calc-field">
+              <label class="calc-label">Balandlik (sm)</label>
+              {{ form.height_cm }}
+            </div>
+
+            <div class="calc-checkboxes">
+              <label class="calc-checkbox-label">
+                {{ form.is_fragile }}
+                <span><i class="bi bi-exclamation-diamond"></i> Mo'rt yuk (+10%)</span>
+              </label>
+              <label class="calc-checkbox-label">
+                {{ form.is_hazardous }}
+                <span><i class="bi bi-radioactive"></i> Xavfli materiallar (+25%)</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-calc-submit">
+              <i class="bi bi-calculator"></i>
+              Hisoblash
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="calculator-result-col" data-gsap="slide-left">
+        {% if result %}
+        <div class="calc-result-card glass-card animate-in" id="calc-result">
+          <div class="result-header">
+            <div class="result-route">
+              <span class="result-city">{{ result.origin }}</span>
+              <i class="bi bi-arrow-right result-arrow"></i>
+              <span class="result-city">{{ result.destination }}</span>
+            </div>
+            <div class="result-service">{{ result.service }} · {{ result.speed }}</div>
+          </div>
+
+          <div class="result-breakdown">
+            <div class="result-line">
+              <span>Hisoblanadigan og'irlik</span>
+              <span>{{ result.chargeable_weight }} kg</span>
+            </div>
+            <div class="result-line">
+              <span>Asosiy yuk narxi</span>
+              <span>${{ result.base_cost }}</span>
+            </div>
+            {% if result.surcharges > 0 %}
+            <div class="result-line">
+              <span>Maxsus qo'shimcha to'lovlar</span>
+              <span>${{ result.surcharges }}</span>
+            </div>
+            {% endif %}
+            <div class="result-line">
+              <span>Yoqilg'i qo'shimchasi (8%)</span>
+              <span>${{ result.fuel_surcharge }}</span>
+            </div>
+            <div class="result-line">
+              <span>Subtotal</span>
+              <span>${{ result.subtotal }}</span>
+            </div>
+            <div class="result-line">
+              <span>QQS / Soliq (5%)</span>
+              <span>${{ result.tax }}</span>
+            </div>
+          </div>
+
+          <div class="result-total">
+            <span class="result-total-label">Umumiy narx</span>
+            <span class="result-total-value">${{ result.total }}</span>
+          </div>
+
+          <p class="result-disclaimer">* Bu taxminiy narx. Haqiqiy narx o'lchamlar va qo'shimcha to'lovlarga qarab o'zgarishi mumkin.</p>
+
+          <div class="result-actions">
+            <a href="{% url 'shipments:create' %}" class="btn-cta-primary" style="width:100%; justify-content:center;">
+              <span>Buyurtma berish</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="{% url 'content:contact' %}" class="btn-outline-silver" style="width:100%; justify-content:center; margin-top:1rem;">
+              Batafsil narx so'rash
+            </a>
+          </div>
+        </div>
+        {% else %}
+        <!-- Empty state -->
+        <div class="calc-empty-state glass-card">
+          <div class="calc-empty-icon"><i class="bi bi-calculator"></i></div>
+          <h3>Narxni hisoblash</h3>
+          <p>Formani to'ldiring va <strong>Hisoblash</strong> tugmasini bosing.</p>
+
+          <div class="calc-how-it-works">
+            <div class="how-step"><div class="how-num">1</div><p>Yo'nalish va xizmat turini kiriting</p></div>
+            <div class="how-step"><div class="how-num">2</div><p>Yuk og'irligi va o'lchamlarini qo'shing</p></div>
+            <div class="how-step"><div class="how-num">3</div><p>Tezkor narxni oling</p></div>
+          </div>
+
+          <div class="calc-services-info">
+            <div class="service-rate-item">
+              <i class="bi bi-truck"></i><span>Avtomobil $0.85/kg dan</span>
+            </div>
+            <div class="service-rate-item">
+              <i class="bi bi-airplane"></i><span>Havo $4.50/kg dan</span>
+            </div>
+            <div class="service-rate-item">
+              <i class="bi bi-water"></i><span>Dengiz $0.45/kg dan</span>
+            </div>
+            <div class="service-rate-item">
+              <i class="bi bi-train-front"></i><span>Temir yo'l $1.20/kg dan</span>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

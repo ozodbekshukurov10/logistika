@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}services-page{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="background-image:url('{% static 'images/logistics-hero.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light" data-gsap="fade-up">Biz Nimalarni Taklif Qilamiz</div>
+    <h1 class="page-hero-title" data-gsap="headline">Premium Logistika<br/><em>Xizmatlari</em></h1>
+    <p class="page-hero-sub" data-gsap="fade-up" data-delay="0.5">Zamonaviy global iqtisodiyot uchun moslashtirilgan etti maxsus xizmat turi.</p>
+  </div>
+</section>
+
+
+<!-- SERVICES OVERVIEW NAV -->
+<nav class="services-sticky-nav" id="services-nav">
+  <div class="container-xl">
+    <ul class="services-nav-list">
+      <li><a href="#road" class="services-nav-link">Avtomobil</a></li>
+      <li><a href="#air" class="services-nav-link">Havo</a></li>
+      <li><a href="#sea" class="services-nav-link">Dengiz</a></li>
+      <li><a href="#rail" class="services-nav-link">Temir Yo'l</a></li>
+      <li><a href="#warehousing" class="services-nav-link">Omborxona</a></li>
+      <li><a href="#customs" class="services-nav-link">Bojxona</a></li>
+      <li><a href="#express" class="services-nav-link">Tezkor</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ROAD FREIGHT -->
+<section class="service-detail-section section-padding" id="road">
+  <div class="container-xl">
+    <div class="service-detail-split">
+      <div class="service-detail-image" data-gsap="slide-right">
+        <img src="{% static 'images/logistics-road.svg' %}" alt="Avtomobil yuklari" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-truck"></i> Avtomobil Yuklari</div>
+      </div>
+      <div class="service-detail-text" data-gsap="slide-left">
+        <div class="section-label">Xizmat 01</div>
+        <h2 class="section-title">Avtomobil <em>Yuklari</em></h2>
+        <p>Bizning avtotransport yechimlarimiz butun Osiyo va Yevropa bo'ylab to'liq yuk (FTL) va qisman yuk (LTL) tashuvlarini qamrab oladi. 1400 dan ortiq GPS rejimida doimiy ishlaydigan transport vositalaridan iborat parkimiz bilan biz qit'alararo yo'nalishlarda xavfsiz va aniq yetkazishni kafolatlaymiz.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>To'liq yuk (FTL) va Qisman yuk (LTL) variantlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>GPS rejimida real vaqtda yukni kuzatish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Muzlatgichli (Reefer) va maxsus yuk tashuvlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Shu kunning o'zida tezkor yuk yetkazish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Transchegaraviy hujjatlarni to'liq rasmiylashtirish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Xavfli yuklarni (ADR) xavfsiz tashish imkoniyati</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'shipments:calculator' %}" class="btn-silver-solid">Narx Olish</a>
+          <a href="{% url 'shipments:create' %}" class="btn-outline-silver">Buyurtma Berish</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- AIR FREIGHT -->
+<section class="service-detail-section section-padding dark-section" id="air">
+  <div class="container-xl">
+    <div class="service-detail-split service-detail-split--reverse">
+      <div class="service-detail-text" data-gsap="slide-right">
+        <div class="section-label">Xizmat 02</div>
+        <h2 class="section-title">Havo <em>Yuklari</em></h2>
+        <p>Vaqt o'ta qadrli bo'lgan vaziyatlar uchun havo yuklari bo'limimiz tezkor yechimlar taklif etadi. Biz 60 dan ortiq eng yirik global aviakompaniyalar bilan hamkorlikda eshikdan-eshikkacha tezkor yetkazib berish xizmatlarini hamda bojxona ko'rigidan muammosiz o'tkazishni ta'minlaymiz.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>Tezkor va standart havo yuk tashuvlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>60 dan ortiq yirik global aviakompaniyalar bilan hamkorlik</li>
+          <li><i class="bi bi-check-circle-fill"></i>Butun dunyo bo'ylab eshikdan-eshikkacha yetkazib berish</li>
+          <li><i class="bi bi-check-circle-fill"></i>O'ta yirik yuklar uchun havo charter reyslari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Tez buziladigan va farmatsevtika yuklari uchun maxsus sharoitlar</li>
+          <li><i class="bi bi-check-circle-fill"></i>Integratsiyalashgan bojxona rasmiylashtiruvi</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'shipments:calculator' %}" class="btn-silver-solid">Narx Olish</a>
+          <a href="{% url 'shipments:create' %}" class="btn-outline-silver">Buyurtma Berish</a>
+        </div>
+      </div>
+      <div class="service-detail-image" data-gsap="slide-left">
+        <img src="{% static 'images/logistics-air.svg' %}" alt="Havo yuklari" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-airplane"></i> Havo Yuklari</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SEA FREIGHT -->
+<section class="service-detail-section section-padding" id="sea">
+  <div class="container-xl">
+    <div class="service-detail-split">
+      <div class="service-detail-image" data-gsap="slide-right">
+        <img src="{% static 'images/logistics-sea.svg' %}" alt="Dengiz yuklari" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-water"></i> Dengiz Yuklari</div>
+      </div>
+      <div class="service-detail-text" data-gsap="slide-left">
+        <div class="section-label">Xizmat 03</div>
+        <h2 class="section-title">Dengiz <em>Yuklari</em></h2>
+        <p>Dengiz yuklari global savdoning asosiy bo'g'inidir. Bizning dengiz tashuv yechimlarimiz yirik savdo yo'nalishlarida to'liq konteyner (FCL) va qisman konteyner (LCL) variantlarini taklif qiladi — bu yirik hajmdagi yuklarni eng tejamkor va xavfsiz tashish usulidir.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>FCL (To'liq Konteyner) va LCL (Qisman Konteyner) dengiz yuklari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Barcha asosiy global dengiz yo'nalishlarini qamrab olish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Portdan-portgacha va eshikdan-eshikkacha yetkazib berish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Muzlatgichli (Reefer) va xavfli tovarlar konteynerlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Nostandart va yirik loyiha yuklari tashuvlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Konteynerlarni GPS rejimida kuzatish va kutilayotgan yetib kelish vaqti (ETA)</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'shipments:calculator' %}" class="btn-silver-solid">Narx Olish</a>
+          <a href="{% url 'shipments:create' %}" class="btn-outline-silver">Buyurtma Berish</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- RAIL FREIGHT -->
+<section class="service-detail-section section-padding dark-section" id="rail">
+  <div class="container-xl">
+    <div class="service-detail-split service-detail-split--reverse">
+      <div class="service-detail-text" data-gsap="slide-right">
+        <div class="section-label">Xizmat 04</div>
+        <h2 class="section-title">Temir Yo'l <em>Yuklari</em></h2>
+        <p>Avtomobil va dengiz transporti o'rtasidagi eng oqilona o'rta zanjir. Temir yo'l yuk tashuvlari yuqori ishonchlilik, kam uglerod chiqindilari va quruqlikdagi yuklarni uzoq masofalarga tejamkor yetkazib berish imkonini beradi — ayniqsa, "Buyuk Ipak Yo'li" koridorlari uchun o'ta qulay.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>Yevropa-Osiyo temir yo'l yo'laklarini to'liq qamrab olish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Aniq belgilangan qatnov jadvallari va yuqori tezlik</li>
+          <li><i class="bi bi-check-circle-fill"></i>Avtotransportga qaraganda 30% kamroq uglerod chiqindisi</li>
+          <li><i class="bi bi-check-circle-fill"></i>Konteynerli va yirik hajmli vagon xizmatlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Multimodal logistika bog'lanmalari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Eshikdan-stansiyagacha yoki stansiyadan-eshikkacha xizmatlar</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'shipments:calculator' %}" class="btn-silver-solid">Narx Olish</a>
+          <a href="{% url 'shipments:create' %}" class="btn-outline-silver">Buyurtma Berish</a>
+        </div>
+      </div>
+      <div class="service-detail-image" data-gsap="slide-left">
+        <img src="{% static 'images/logistics-road.svg' %}" alt="Temir yo'l yuklari" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-train-front"></i> Temir Yo'l</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WAREHOUSING -->
+<section class="service-detail-section section-padding" id="warehousing">
+  <div class="container-xl">
+    <div class="service-detail-split">
+      <div class="service-detail-image" data-gsap="slide-right">
+        <img src="{% static 'images/logistics-warehouse.svg' %}" alt="Omborxona va ta'minot" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-building"></i> Omborxona</div>
+      </div>
+      <div class="service-detail-text" data-gsap="slide-left">
+        <div class="section-label">Xizmat 05</div>
+        <h2 class="section-title"><em>Omborxona</em> va Ta'minot</h2>
+        <p>Bizning strategik nuqtalarda joylashgan 24 ta yuqori texnologiyali omborlarimiz tovarlarni xavfsiz saqlash, inventarizatsiya nazorati va tezkor taqsimlashni ta'minlaydi — bu esa biznesingiz ta'minot zanjiri to'xtovsiz ishlashining kafolatidir.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>Strategik nuqtalarda joylashgan 24 ta zamonaviy omborxonalar</li>
+          <li><i class="bi bi-check-circle-fill"></i>WMS integratsiyalashgan tovarlar hisobi tizimi</li>
+          <li><i class="bi bi-check-circle-fill"></i>Saralash, qadoqlash (Pick, Pack & Kitting) xizmatlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Sovutgichli va xavfli tovarlar uchun maxsus saqlash xonalari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Elektron tijorat (E-commerce) to'liq fulfillment xizmatlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>24/7 video va jismoniy qo'riqlash xizmati</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'content:contact' %}" class="btn-silver-solid">So'rov Yuborish</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CUSTOMS CLEARANCE -->
+<section class="service-detail-section section-padding dark-section" id="customs">
+  <div class="container-xl">
+    <div class="service-detail-split service-detail-split--reverse">
+      <div class="service-detail-text" data-gsap="slide-right">
+        <div class="section-label">Xizmat 06</div>
+        <h2 class="section-title">Bojxona <em>Rasmiylashtiruvi</em></h2>
+        <p>Chegara va bojxona qoidalarini mutaxassislarimiz yordamida oson yengib o'ting. Bizning litsenziyaga ega brokerlarimiz barcha import va eksport hujjatlarini, bojlar va soliqlarni to'liq nazorat qiladi — chegaralarda hech qanday kechikish bo'lmasligini ta'minlaydi.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>Litsenziyaga ega professional bojxona brokerlari</li>
+          <li><i class="bi bi-check-circle-fill"></i>Import va eksport bojxona deklaratsiyalarini tayyorlash</li>
+          <li><i class="bi bi-check-circle-fill"></i>Bojxona to'lovlari va soliqlarni aniq hisoblash</li>
+          <li><i class="bi bi-check-circle-fill"></i>Me'yoriy hujjatlar va muvofiqlik (compliance) nazorati</li>
+          <li><i class="bi bi-check-circle-fill"></i>Erkin iqtisodiy zonalar (FTZ) boshqaruvi</li>
+          <li><i class="bi bi-check-circle-fill"></i>AEO / C-TPAT xalqaro sertifikatlariga muvofiqlik</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'content:contact' %}" class="btn-silver-solid">So'rov Yuborish</a>
+        </div>
+      </div>
+      <div class="service-detail-image" data-gsap="slide-left">
+        <img src="{% static 'images/logistics-hero.svg' %}" alt="Bojxona rasmiylashtiruvi" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-file-earmark-check"></i> Bojxona</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPRESS DELIVERY -->
+<section class="service-detail-section section-padding" id="express">
+  <div class="container-xl">
+    <div class="service-detail-split">
+      <div class="service-detail-image" data-gsap="slide-right">
+        <img src="{% static 'images/logistics-road.svg' %}" alt="Tezkor yetkazish" loading="lazy" />
+        <div class="service-image-label"><i class="bi bi-lightning-fill"></i> Tezkor Yetkazish</div>
+      </div>
+      <div class="service-detail-text" data-gsap="slide-left">
+        <div class="section-label">Xizmat 07</div>
+        <h2 class="section-title">Tezkor <em>Yetkazish</em></h2>
+        <p>Vaqt o'ta qisqa bo'lgan holatlarda. Bizning tezkor yetkazib berish xizmatimiz yuklaringizni shu kunning o'zida, ertasi kuni yoki belgilangan aniq vaqt oralig'ida yetkazishni kafolatlaydi — alohida kuryer va eng ustuvor yo'nalishlar taqdim etiladi.</p>
+        <ul class="service-features">
+          <li><i class="bi bi-check-circle-fill"></i>Shu kunning o'zida tezkor yetkazib berish imkoniyati</li>
+          <li><i class="bi bi-check-circle-fill"></i>Ertasi kuni yoki bir sutkada yetkazish kafolati</li>
+          <li><i class="bi bi-check-circle-fill"></i>Alohida maxsus kuryer biriktirilishi</li>
+          <li><i class="bi bi-check-circle-fill"></i>Real vaqt rejimida GPS orqali yuk harakatini kuzatish</li>
+          <li><i class="bi bi-check-circle-fill"></i>Yuk topshirilgani haqida raqamli imzo orqali tasdiqlash</li>
+          <li><i class="bi bi-check-circle-fill"></i>Yuklarni premium qadoqlash xizmati</li>
+        </ul>
+        <div class="service-cta-row">
+          <a href="{% url 'shipments:create' %}" class="btn-silver-solid">Tezkor Buyurtma</a>
+          <a href="{% url 'shipments:calculator' %}" class="btn-outline-silver">Narxni Hisoblash</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section cta-section--compact">
+  <div class="cta-bg" style="background-image:url('{% static 'images/logistics-warehouse.svg' %}')"></div>
+  <div class="cta-overlay"></div>
+  <div class="container-xl cta-content">
+    <div class="cta-inner" data-gsap="fade-up">
+      <h2 class="cta-headline">Qaysi xizmat turi mos kelishini bilmayapsizmi? <em>Keling, gaplashamiz.</em></h2>
+      <div class="cta-actions">
+        <a href="{% url 'content:contact' %}" class="btn-cta-primary">Biz Bilan Bog'laning</a>
+        <a href="{% url 'shipments:calculator' %}" class="btn-cta-secondary">Narxni Hisoblash</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

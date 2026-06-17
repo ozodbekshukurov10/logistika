@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}news-detail-page{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero" style="background-image:url('{{ article.get_image_url }}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light" data-gsap="fade-up">{{ article.get_category_display }}</div>
+    <h1 class="page-hero-title" data-gsap="headline" style="font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.2;">{{ article.title }}</h1>
+    <p class="page-hero-sub" data-gsap="fade-up" data-delay="0.4">{{ article.published_at|date:"d.m.Y" }} · {{ article.views_count }} ko'rish</p>
+  </div>
+</section>
+
+<!-- ARTICLE CONTENT -->
+<section class="article-detail-section section-padding">
+  <div class="container-xl">
+    <div class="article-layout">
+      
+      <!-- Article Text -->
+      <article class="article-body glass-card" data-gsap="fade-up">
+        {{ article.body|safe }}
+        
+        <div class="article-share-row">
+          <span class="share-label">Ulashish:</span>
+          <div class="share-links">
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar / Related Articles -->
+      <aside class="article-sidebar" data-gsap="fade-up" data-delay="0.15">
+        <div class="sidebar-widget glass-card">
+          <h3 class="widget-title">Muallif haqida</h3>
+          <div class="author-widget-body">
+            <div class="author-avatar"><i class="bi bi-person-fill"></i></div>
+            <div>
+              <p class="author-name">LogiX Tahririyati</p>
+              <p class="author-title">Ta'minot zanjiri mutaxassislari</p>
+            </div>
+          </div>
+        </div>
+
+        {% if related_articles %}
+        <div class="sidebar-widget glass-card">
+          <h3 class="widget-title">Tegishli maqolalar</h3>
+          <div class="related-articles-list">
+            {% for rel in related_articles %}
+            <a href="{% url 'content:news_detail' rel.slug %}" class="related-article-item">
+              <div class="rel-img">
+                <img src="{{ rel.get_image_url }}" alt="{{ rel.title }}" />
+              </div>
+              <div class="rel-info">
+                <span class="rel-category">{{ rel.get_category_display }}</span>
+                <h4 class="rel-title">{{ rel.title }}</h4>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Yuk mashinasi">
+  <rect width="1200" height="800" fill="#090a0d"/>
+  <path d="M0 520 C250 430 500 480 760 420 C930 382 1060 360 1200 330 L1200 800 L0 800Z" fill="#151922"/>
+  <path d="M70 620 H1130" stroke="#c0c0c0" stroke-width="4" opacity="0.35"/>
+  <g transform="translate(170 350)">
+    <rect x="0" y="95" width="570" height="145" rx="14" fill="#d8d8d8"/>
+    <rect x="585" y="135" width="220" height="105" rx="12" fill="#8d939d"/>
+    <path d="M620 78 H730 L805 135 H585 Z" fill="#c4c8ce"/>
+    <rect x="35" y="125" width="475" height="32" rx="4" fill="#15171b"/>
+    <circle cx="110" cy="257" r="48" fill="#050505" stroke="#c0c0c0" stroke-width="10"/>
+    <circle cx="510" cy="257" r="48" fill="#050505" stroke="#c0c0c0" stroke-width="10"/>
+    <circle cx="700" cy="257" r="48" fill="#050505" stroke="#c0c0c0" stroke-width="10"/>
+  </g>
+  <g stroke="#c0c0c0" stroke-width="2" opacity="0.16">
+    <path d="M120 180 H1060"/>
+    <path d="M180 230 H990"/>
+    <path d="M240 280 H1040"/>
+  </g>
+</svg>

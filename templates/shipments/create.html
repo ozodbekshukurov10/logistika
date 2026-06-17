@@ -1,0 +1,300 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}create-shipment-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-warehouse.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light">Yangi buyurtma</div>
+    <h1 class="page-hero-title" data-gsap="headline">Yangi <em>buyurtma</em></h1>
+  </div>
+</section>
+
+<section class="create-shipment-section section-padding">
+  <div class="container-xl">
+
+    <!-- Step Indicators -->
+    <div class="shipment-steps glass-card" id="shipment-steps" data-gsap="fade-up">
+      <div class="step active" id="step-ind-1"><div class="step-num">1</div><span>Xizmat</span></div>
+      <div class="step-connector"></div>
+      <div class="step" id="step-ind-2"><div class="step-num">2</div><span>Yuk olish</span></div>
+      <div class="step-connector"></div>
+      <div class="step" id="step-ind-3"><div class="step-num">3</div><span>Yetkazish</span></div>
+      <div class="step-connector"></div>
+      <div class="step" id="step-ind-4"><div class="step-num">4</div><span>Yuk</span></div>
+      <div class="step-connector"></div>
+      <div class="step" id="step-ind-5"><div class="step-num">5</div><span>Tasdiqlash</span></div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="create-shipment-form" novalidate>
+      {% csrf_token %}
+
+      <div class="shipment-form-wrap">
+
+        <!-- STEP 1: Service -->
+        <div class="form-step active" id="form-step-1">
+          <div class="form-step-card glass-card">
+            <h3 class="form-step-title"><i class="bi bi-grid-3x3-gap"></i> Xizmatni tanlang</h3>
+            <div class="service-selector-grid">
+              {% for value, label in form.service_type.field.choices %}
+              {% if value %}
+              <label class="service-selector-item">
+                <input type="radio" name="service_type" value="{{ value }}" {% if forloop.first %}checked{% endif %} />
+                <div class="service-selector-card">
+                  <div class="ss-icon">
+                    <i class="bi bi-{% if value == 'road' %}truck{% elif value == 'air' %}airplane{% elif value == 'sea' %}water{% elif value == 'rail' %}train-front{% elif value == 'express' %}lightning-fill{% elif value == 'warehousing' %}building{% else %}file-earmark-check{% endif %}"></i>
+                  </div>
+                  <span class="ss-label">{{ label }}</span>
+                </div>
+              </label>
+              {% endif %}
+              {% endfor %}
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Yetkazish darajasi</label>
+                {{ form.priority }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Pickup -->
+        <div class="form-step" id="form-step-2">
+          <div class="form-step-card glass-card">
+            <h3 class="form-step-title"><i class="bi bi-geo-alt"></i> Yuk olish ma'lumotlari</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Aloqa shaxsi *</label>
+                {{ form.pickup_name }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telefon *</label>
+                {{ form.pickup_phone }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Manzil *</label>
+              {{ form.pickup_address }}
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Shahar *</label>
+                {{ form.pickup_city }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mamlakat *</label>
+                {{ form.pickup_country }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pochta indeksi</label>
+                {{ form.pickup_postal }}
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Yuk olish sanasi *</label>
+                {{ form.pickup_date }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Vaqt oralig'i</label>
+                {{ form.pickup_time_window }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Delivery -->
+        <div class="form-step" id="form-step-3">
+          <div class="form-step-card glass-card">
+            <h3 class="form-step-title"><i class="bi bi-geo-alt-fill"></i> Yetkazish ma'lumotlari</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Qabul qiluvchi *</label>
+                {{ form.delivery_name }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Telefon *</label>
+                {{ form.delivery_phone }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Yetkazish manzili *</label>
+              {{ form.delivery_address }}
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Shahar *</label>
+                {{ form.delivery_city }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mamlakat *</label>
+                {{ form.delivery_country }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pochta indeksi</label>
+                {{ form.delivery_postal }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Cargo -->
+        <div class="form-step" id="form-step-4">
+          <div class="form-step-card glass-card">
+            <h3 class="form-step-title"><i class="bi bi-box-seam"></i> Yuk ma'lumotlari</h3>
+            <div class="form-group">
+              <label class="form-label">Tavsif *</label>
+              {{ form.cargo_description }}
+            </div>
+            <div class="form-row form-row--4">
+              <div class="form-group">
+                <label class="form-label">Og'irlik (kg) *</label>
+                {{ form.weight_kg }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Uzunlik (sm)</label>
+                {{ form.length_cm }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kenglik (sm)</label>
+                {{ form.width_cm }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Balandlik (sm)</label>
+                {{ form.height_cm }}
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Donlar soni</label>
+                {{ form.pieces }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">E'lon qilingan qiymat (USD)</label>
+                {{ form.declared_value }}
+              </div>
+            </div>
+            <div class="cargo-flags-grid">
+              <label class="flag-checkbox">{{ form.is_fragile }}<span><i class="bi bi-exclamation-diamond"></i> Mo'rt</span></label>
+              <label class="flag-checkbox">{{ form.is_hazardous }}<span><i class="bi bi-radioactive"></i> Xavfli</span></label>
+              <label class="flag-checkbox">{{ form.requires_refrigeration }}<span><i class="bi bi-snow"></i> Sovutish kerak</span></label>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Hujjatlar (PDF, Rasm)</label>
+              {{ form.document }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Maxsus ko'rsatmalar</label>
+              {{ form.special_instructions }}
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Summary -->
+        <div class="form-step" id="form-step-5">
+          <div class="form-step-card glass-card">
+            <h3 class="form-step-title"><i class="bi bi-check2-circle"></i> Tasdiqlash va yuborish</h3>
+            <div class="confirm-summary" id="confirm-summary">
+              <p style="color:var(--gray-400);">Buyurtma ma'lumotlarini tekshiring.</p>
+            </div>
+            <div class="confirm-terms">
+              <label class="calc-checkbox-label">
+                <input type="checkbox" id="agree-terms" required />
+                <span><a href="#" style="color:var(--silver);">Xizmat ko'rsatish shartlari</a> ga roziman</span>
+              </label>
+            </div>
+            <button type="submit" class="btn-calc-submit" id="submit-shipment-btn" disabled>
+              <i class="bi bi-send-check"></i>
+              Buyurtmani yuborish
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="form-nav-btns">
+          <button type="button" class="btn-form-prev" id="form-prev" style="display:none;">
+            <i class="bi bi-arrow-left"></i> Orqaga
+          </button>
+          <button type="button" class="btn-form-next" id="form-next">
+            Keyingi <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Floating errors -->
+      {% if form.errors %}
+      <div class="form-error-panel glass-card">
+        <i class="bi bi-exclamation-circle"></i>
+        <div>
+          <p><strong>Iltimos, quyidagi xatolarni to'g'rilang:</strong></p>
+          {% for field in form %}{% for error in field.errors %}<p>{{ field.label }}: {{ error }}</p>{% endfor %}{% endfor %}
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </form>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/calculator.js' %}"></script>
+<script>
+// Multi-step form logic
+let currentStep = 1;
+const totalSteps = 5;
+
+function showStep(n) {
+  document.querySelectorAll('.form-step').forEach((el, i) => {
+    el.classList.toggle('active', i + 1 === n);
+  });
+  document.querySelectorAll('.step').forEach((el, i) => {
+    el.classList.toggle('active', i + 1 <= n);
+  });
+  document.getElementById('form-prev').style.display = n > 1 ? 'flex' : 'none';
+  document.getElementById('form-next').style.display = n < totalSteps ? 'flex' : 'none';
+  currentStep = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('form-next')?.addEventListener('click', () => {
+  if (currentStep < totalSteps) {
+    if (currentStep === totalSteps - 1) buildSummary();
+    showStep(currentStep + 1);
+  }
+});
+
+document.getElementById('form-prev')?.addEventListener('click', () => {
+  if (currentStep > 1) showStep(currentStep - 1);
+});
+
+// Enable submit when terms checked
+document.getElementById('agree-terms')?.addEventListener('change', function () {
+  document.getElementById('submit-shipment-btn').disabled = !this.checked;
+});
+
+function buildSummary() {
+  const s = document.getElementById('confirm-summary');
+  if (!s) return;
+  const fields = {
+    'Xizmat': document.querySelector('[name=service_type]:checked')?.value || '—',
+    'Jo\'natish': (document.querySelector('[name=pickup_city]')?.value || '') + ', ' + (document.querySelector('[name=pickup_country]')?.value || ''),
+    'Yetkazish': (document.querySelector('[name=delivery_city]')?.value || '') + ', ' + (document.querySelector('[name=delivery_country]')?.value || ''),
+    'Qabul qiluvchi': document.querySelector('[name=delivery_name]')?.value || '—',
+    'Og\'irlik': (document.querySelector('[name=weight_kg]')?.value || '—') + ' kg',
+    'Yuk olish sanasi': document.querySelector('[name=pickup_date]')?.value || '—',
+  };
+  s.innerHTML = Object.entries(fields).map(([k, v]) =>
+    `<div class="confirm-row"><span class="confirm-key">${k}</span><span class="confirm-val">${v}</span></div>`
+  ).join('');
+}
+</script>
+{% endblock %}

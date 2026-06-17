@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Havo yuk tashuvi">
+  <rect width="1200" height="800" fill="#08090d"/>
+  <circle cx="930" cy="160" r="210" fill="#c0c0c0" opacity="0.08"/>
+  <path d="M0 575 L1200 430 L1200 800 L0 800Z" fill="#141821"/>
+  <g transform="translate(180 260)" fill="#d6d6d6">
+    <path d="M40 205 L735 105 C810 94 862 122 900 164 L920 186 L210 300 Z"/>
+    <path d="M370 150 L590 0 L665 0 L515 180 Z"/>
+    <path d="M420 260 L610 400 L690 400 L555 245 Z"/>
+    <path d="M105 196 L0 108 L82 105 L235 176 Z"/>
+  </g>
+  <g stroke="#c0c0c0" stroke-width="3" opacity="0.28">
+    <path d="M80 650 H1080"/>
+    <path d="M210 700 H980"/>
+  </g>
+</svg>

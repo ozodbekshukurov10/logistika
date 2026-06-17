@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}auth-page register-page{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+  <!-- Interactive background visual -->
+  <div class="auth-bg">
+    <div class="auth-bg-overlay"></div>
+    <div class="auth-bg-content">
+      <div class="logo-mark" style="margin-bottom: 2rem;">
+        <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,2 30,26 2,26" fill="none" stroke="#C0C0C0" stroke-width="1.5"/>
+          <polygon points="16,8 26,24 6,24" fill="#C0C0C0" opacity="0.15"/>
+        </svg>
+      </div>
+      <h2 class="auth-bg-title">Logistika <br/><em>Tarmog'iga Ulan</em></h2>
+      <p class="auth-bg-text">Yuk narxlarini hisoblash, buyurtma berish va logistika jarayonlarini boshqarish uchun ro'yxatdan o'ting.</p>
+    </div>
+  </div>
+
+  <!-- Form Column -->
+  <div class="auth-form-container" style="padding: 4rem 2rem;">
+    <div class="auth-form-card glass-card" style="max-width: 500px;">
+      <div class="auth-form-header">
+        <a href="{% url 'core:home' %}" class="auth-back-link"><i class="bi bi-arrow-left"></i> Bosh sahifa</a>
+        <h1 class="auth-title">Ro'yxatdan o'tish</h1>
+        <p class="auth-subtitle">Bir daqiqada akkaunt yarating.</p>
+      </div>
+
+      <form method="post" action="{% url 'accounts:register' %}" class="auth-form">
+        {% csrf_token %}
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="id_first_name">Ism *</label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}<span class="form-error">{{ form.first_name.errors.0 }}</span>{% endif %}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_last_name">Familiya *</label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}<span class="form-error">{{ form.last_name.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="id_username">Foydalanuvchi nomi *</label>
+          {{ form.username }}
+          {% if form.username.errors %}<span class="form-error">{{ form.username.errors.0 }}</span>{% endif %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="id_email">Email manzil *</label>
+          {{ form.email }}
+          {% if form.email.errors %}<span class="form-error">{{ form.email.errors.0 }}</span>{% endif %}
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="id_phone">Telefon raqam</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}<span class="form-error">{{ form.phone.errors.0 }}</span>{% endif %}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_role">Akkaunt turi</label>
+            {{ form.role }}
+            {% if form.role.errors %}<span class="form-error">{{ form.role.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="id_password1">Parol *</label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}<span class="form-error">{{ form.password1.errors.0 }}</span>{% endif %}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_password2">Parolni tasdiqlash *</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}<span class="form-error">{{ form.password2.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="form-group form-group--checkbox">
+          <label class="calc-checkbox-label">
+            {{ form.agree_terms }}
+            <span><a href="#" class="auth-link">Xizmat ko'rsatish shartlari</a> va <a href="#" class="auth-link">Maxfiylik siyosati</a>ga roziman</span>
+          </label>
+          {% if form.agree_terms.errors %}<span class="form-error">{{ form.agree_terms.errors.0 }}</span>{% endif %}
+        </div>
+
+        <button type="submit" class="btn-calc-submit" style="width: 100%;">
+          <span>Akkaunt yaratish</span>
+          <i class="bi bi-person-plus"></i>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Akkauntingiz bormi? <a href="{% url 'accounts:login' %}" class="auth-link">Tizimga kiring</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

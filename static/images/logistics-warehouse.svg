@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Logistika omborxonasi">
+  <rect width="1200" height="800" fill="#080808"/>
+  <path d="M120 260 L600 105 L1080 260 V690 H120Z" fill="#171a20" stroke="#c0c0c0" stroke-opacity="0.24" stroke-width="4"/>
+  <path d="M600 105 V690" stroke="#c0c0c0" stroke-opacity="0.12" stroke-width="4"/>
+  <rect x="235" y="370" width="190" height="160" fill="#c0c0c0" opacity="0.78"/>
+  <rect x="455" y="335" width="190" height="195" fill="#777d86"/>
+  <rect x="675" y="390" width="220" height="140" fill="#dcdcdc"/>
+  <rect x="415" y="565" width="370" height="125" fill="#101010" stroke="#c0c0c0" stroke-opacity="0.2"/>
+  <g stroke="#090909" stroke-width="4" opacity="0.45">
+    <path d="M270 370 V530M330 370 V530M390 370 V530"/>
+    <path d="M495 335 V530M555 335 V530M615 335 V530"/>
+    <path d="M725 390 V530M785 390 V530M845 390 V530"/>
+  </g>
+  <path d="M0 690 H1200 V800 H0Z" fill="#111"/>
+</svg>

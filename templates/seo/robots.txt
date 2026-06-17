@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /accounts/logout/
+
+Sitemap: https://logix-logistics.com/sitemap.xml

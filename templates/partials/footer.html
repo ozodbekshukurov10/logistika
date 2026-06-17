@@ -1,0 +1,91 @@
+{% load static %}
+<footer class="logix-footer">
+  <!-- Footer Main -->
+  <div class="footer-main">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="{% url 'core:home' %}" class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <polygon points="16,2 30,26 2,26" fill="none" stroke="#C0C0C0" stroke-width="1.5"/>
+            <polygon points="16,8 26,24 6,24" fill="#C0C0C0" opacity="0.15"/>
+          </svg>
+          <span>LOGIX</span>
+        </a>
+        <p class="footer-tagline">Kelajak Logistikasini Harakatlantiramiz</p>
+        <p class="footer-desc">Avtomobil, havo, dengiz va temir yo'llari orqali mukammal yuk tashuvlarini ta'minlaymiz — biznesingizni dunyoning istalgan nuqtasi bilan yuqori aniqlik va g'amxo'rlik ostida bog'laymiz.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Xizmatlar</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'content:services' %}#road">Avtomobil Yuklari</a></li>
+          <li><a href="{% url 'content:services' %}#air">Havo Yuklari</a></li>
+          <li><a href="{% url 'content:services' %}#sea">Dengiz Yuklari</a></li>
+          <li><a href="{% url 'content:services' %}#rail">Temir Yo'l Yuklari</a></li>
+          <li><a href="{% url 'content:services' %}#warehousing">Omborxona</a></li>
+          <li><a href="{% url 'content:services' %}#customs">Bojxona Ko'rigi</a></li>
+          <li><a href="{% url 'content:services' %}#express">Tezkor Yetkazish</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Kompaniya</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'content:about' %}">Biz Haqimizda</a></li>
+          <li><a href="{% url 'content:news' %}">Yangiliklar va Tahlillar</a></li>
+          <li><a href="{% url 'content:contact' %}">Aloqa</a></li>
+          <li><a href="#">Karyera</a></li>
+          <li><a href="#">Hamkorlar</a></li>
+          <li><a href="#">Ekologik Barqarorlik</a></li>
+        </ul>
+      </div>
+
+      <!-- Tools -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Asboblar</h4>
+        <ul class="footer-links">
+          <li><a href="{% url 'shipments:tracking' %}">Yukni Kuzatish</a></li>
+          <li><a href="{% url 'shipments:calculator' %}">Narxni Hisoblash</a></li>
+          <li><a href="{% url 'shipments:create' %}">Yukga Buyurtma Berish</a></li>
+          <li><a href="{% url 'dashboard:customer' %}">Mijozlar Portali</a></li>
+          <li><a href="#">API Tizimi</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Aloqa</h4>
+        <ul class="footer-contact-list">
+          <li><i class="bi bi-geo-alt"></i><span>1 Logistika Prospekti, Global Xab, NY 10001</span></li>
+          <li><i class="bi bi-telephone"></i><span>+1 (800) LOGIX-00</span></li>
+          <li><i class="bi bi-envelope"></i><span>hello@logix.com</span></li>
+          <li><i class="bi bi-clock"></i><span>24/7 Tezkor Boshqaruv Markazi</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="footer-copy">&copy; 2026 LogiX Global Logistics. Barcha huquqlar himoyalangan.</p>
+      <div class="footer-legal-links">
+        <a href="#">Maxfiylik Siyosati</a>
+        <a href="#">Foydalanish Shartlari</a>
+        <a href="#">Kuki Siyosati</a>
+        <a href="#">Sayt Xaritasi</a>
+      </div>
+    </div>
+  </div>
+</footer>

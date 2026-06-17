@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}about-page{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================ -->
+<!-- ABOUT HERO                                                   -->
+<!-- ============================================================ -->
+<section class="page-hero" style="background-image:url('{% static 'images/logistics-warehouse.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light" data-gsap="fade-up">Bizning Hikoya</div>
+    <h1 class="page-hero-title" data-gsap="headline">
+      Ishonchga Asoslangan.<br/>
+      <em>Mukammallikka Intiluvchi.</em>
+    </h1>
+    <p class="page-hero-sub" data-gsap="fade-up" data-delay="0.5">15 yildan buyon LogiX dunyoni oldinga harakatlantirmoqda — har bir yukni o'z vaqtida yetkazib.</p>
+  </div>
+  <div class="hero-scroll-indicator"><div class="scroll-line"></div><span>Pastga Varaqlang</span></div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- MISSION / VISION / VALUES                                    -->
+<!-- ============================================================ -->
+<section class="mvv-section section-padding">
+  <div class="container-xl">
+    <div class="mvv-grid">
+      <div class="mvv-card glass-card" data-gsap="card" data-delay="0">
+        <div class="mvv-icon"><i class="bi bi-bullseye"></i></div>
+        <h3 class="mvv-title">Bizning Missiyamiz</h3>
+        <p class="mvv-text">Mukammal logistika orqali biznes va odamlarni bog'lash — nafaqat yuklarni, balki berilgan va'dalarni har safar, har bir chegaradan o'z vaqtida yetkazish.</p>
+      </div>
+      <div class="mvv-card glass-card" data-gsap="card" data-delay="0.15">
+        <div class="mvv-icon"><i class="bi bi-eye"></i></div>
+        <h3 class="mvv-title">Bizning Vizyonimiz</h3>
+        <p class="mvv-text">Dunyoning eng ishonchli va texnologik jihatdan rivojlangan logistika platformasi bo'lish — global savdoda aniqlik, shaffoflik va barqarorlik bo'yicha yuqori andozalarni yaratish.</p>
+      </div>
+      <div class="mvv-card glass-card" data-gsap="card" data-delay="0.3">
+        <div class="mvv-icon"><i class="bi bi-gem"></i></div>
+        <h3 class="mvv-title">Qadriyatlarimiz</h3>
+        <ul class="mvv-values">
+          <li><i class="bi bi-check2"></i>Har bir harakatda halollik</li>
+          <li><i class="bi bi-check2"></i>Murosasiz mukammallik</li>
+          <li><i class="bi bi-check2"></i>Innovatsiyalarga asoslangan yechimlar</li>
+          <li><i class="bi bi-check2"></i>Mijoz manfaatlarini birinchi o'ringa qo'yish</li>
+          <li><i class="bi bi-check2"></i>Ekologik barqaror faoliyat</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- COMPANY STORY — CINEMATIC                                    -->
+<!-- ============================================================ -->
+<section class="story-section section-padding">
+  <div class="container-xl">
+    <div class="story-split">
+      <div class="story-text" data-gsap="slide-right">
+        <div class="section-label">Tariximiz</div>
+        <h2 class="section-title">Bitta Yuk Mashinasidan<br/><em>Global Tarmoqqacha</em></h2>
+        <p>Hammasi 2009-yilda bitta yuk mashinasi, ulkan maqsad va ishonchlilikka bo'lgan murosasiz sodiqlik bilan boshlangan edi. Bizning asoschimiz Jeyms Meridian logistika sohasidagi kamchiliklarni — kechikishlar, shaffoflikning yo'qligi va mas'uliyatsizlikni ko'rib, tizimni o'zgartirishga qaror qildi.</p>
+        <p style="margin-top:1.2rem;">LogiX ana shu ehtiyojdan tug'ildi. Biz platformamizni boshidanoq texnologiyalar markaziga qurdik — real vaqt rejimida kuzatish, raqamli hujjatlar va soha andozalaridan sezilarli darajada ustun bo'lgan aqlli marshrutlash tizimlarini joriy etdik.</p>
+        <p style="margin-top:1.2rem;">Bugungi kunda 85 ta mamlakat, 3200 dan ortiq faol mijozlar va 1400 dan ortiq zamonaviy transport vositalaridan iborat parkimiz bilan biz mukammallikni talab qiladigan eng ilg'or korxonalarning ishonchli hamkorimiz.</p>
+        <div class="story-stats-row">
+          <div class="story-stat"><span class="story-stat-num">1,400+</span><span class="story-stat-label">Transport vositalari</span></div>
+          <div class="story-stat"><span class="story-stat-num">85</span><span class="story-stat-label">Mamlakatlar</span></div>
+          <div class="story-stat"><span class="story-stat-num">2009</span><span class="story-stat-label">Tashkil etilgan</span></div>
+        </div>
+      </div>
+      <div class="story-image" data-gsap="slide-left">
+        <img src="{% static 'images/logistics-road.svg' %}" alt="LogiX floti" loading="lazy" />
+        <div class="story-image-accent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- ACHIEVEMENT TIMELINE                                         -->
+<!-- ============================================================ -->
+<section class="timeline-section section-padding dark-section">
+  <div class="container-xl">
+    <div class="section-header" data-gsap="section-header">
+      <div class="section-label">Bosqichlar</div>
+      <h2 class="section-title">Vaqt Bo'ylab<br/><em>Sayohatimiz</em></h2>
+    </div>
+    <div class="timeline">
+      {% if achievements %}
+        {% for a in achievements %}
+        <div class="timeline-item {% if forloop.counter|divisibleby:2 %}timeline-item--right{% endif %}" data-gsap="timeline-item">
+          <div class="timeline-year">{{ a.year }}</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            {% if a.icon %}<div class="timeline-icon"><i class="bi bi-{{ a.icon }}"></i></div>{% endif %}
+            <h4 class="timeline-title">{{ a.title }}</h4>
+            <p class="timeline-desc">{{ a.description }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <!-- Default timeline items rendered statically without using split filter -->
+        <div class="timeline-item" data-gsap="timeline-item">
+          <div class="timeline-year">2009</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">Kompaniya Tashkil Etilishi</h4>
+            <p class="timeline-desc">Jeyms Meridian bitta yuk mashinasi va shaffof logistika tizimini yaratish maqsadi bilan LogiX-ga asos soldi.</p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-item--right" data-gsap="timeline-item">
+          <div class="timeline-year">2011</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">Birinchi Xalqaro Yo'nalish</h4>
+            <p class="timeline-desc">AQSh va Kanada o'rtasida birinchi transchegaraviy yo'nalish muvaffaqiyatli ishga tushirildi.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-gsap="timeline-item">
+          <div class="timeline-year">2013</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">Havo Yuklari Bo'limi</h4>
+            <p class="timeline-desc">Yirik global aviakompaniyalar bilan hamkorlikda tezkor havo yuk tashuvlari yo'lga qo'yildi.</p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-item--right" data-gsap="timeline-item">
+          <div class="timeline-year">2015</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">1000 ta Mijoz</h4>
+            <p class="timeline-desc">Faol hamkorlarimiz soni 1000 taga yetdi va Frankfurtda birinchi xalqaro logistika markazimiz ochildi.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-gsap="timeline-item">
+          <div class="timeline-year">2017</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">Dengiz Yuklari va Omborxona</h4>
+            <p class="timeline-desc">Dengiz yo'llari orqali yuk tashish va 3PL saqlash xizmatlari keng joriy qilindi.</p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-item--right" data-gsap="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">Raqamli Platforma 2.0</h4>
+            <p class="timeline-desc">Real vaqtda GPS kuzatuv tizimi va shaxsiy kabinetga ega yangilangan portal foydalanishga topshirildi.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-gsap="timeline-item">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">50 ta Mamlakat</h4>
+            <p class="timeline-desc">Hamkorlik va yetkazib berish tarmog'imiz 50 ta mamlakatni qamrab oldi, temir yo'l yuklari bo'limi ochildi.</p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-item--right" data-gsap="timeline-item">
+          <div class="timeline-year">2023</div>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card glass-card">
+            <h4 class="timeline-title">Sun'iy Intellekt va 85 ta Mamlakat</h4>
+            <p class="timeline-desc">AI asosidagi aqlli marshrutlash tizimi yetkazib berish vaqtlarini 23% ga qisqartirdi.</p>
+          </div>
+        </div>
+      {% endif %}
+      <div class="timeline-line"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- LEADERSHIP TEAM                                              -->
+<!-- ============================================================ -->
+{% if team_members %}
+<section class="team-section section-padding">
+  <div class="container-xl">
+    <div class="section-header" data-gsap="section-header">
+      <div class="section-label">Rahbariyat</div>
+      <h2 class="section-title">LogiX Ortida Turgan<br/><em>Buyuk Zokalar</em></h2>
+    </div>
+    <div class="team-grid">
+      {% for member in team_members %}
+      <div class="team-card glass-card" data-gsap="card">
+        <div class="team-photo-wrap">
+          <img src="{{ member.get_photo_url }}" alt="{{ member.name }}" class="team-photo" loading="lazy" />
+          <div class="team-photo-overlay">
+            {% if member.linkedin %}<a href="{{ member.linkedin }}" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>{% endif %}
+            {% if member.email %}<a href="mailto:{{ member.email }}"><i class="bi bi-envelope"></i></a>{% endif %}
+          </div>
+        </div>
+        <div class="team-info">
+          <h4 class="team-name">{{ member.name }}</h4>
+          <p class="team-title">{{ member.title }}</p>
+          {% if member.bio %}<p class="team-bio">{{ member.bio|truncatechars:100 }}</p>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ============================================================ -->
+<!-- CTA                                                          -->
+<!-- ============================================================ -->
+<section class="cta-section cta-section--compact">
+  <div class="cta-bg" style="background-image:url('{% static 'images/logistics-hero.svg' %}')"></div>
+  <div class="cta-overlay"></div>
+  <div class="container-xl cta-content">
+    <div class="cta-inner" data-gsap="fade-up">
+      <h2 class="cta-headline">LogiX bilan hamkorlik qilishga<br/><em>Tayyormisiz?</em></h2>
+      <div class="cta-actions">
+        <a href="{% url 'content:contact' %}" class="btn-cta-primary">Biz Bilan Bog'laning</a>
+        <a href="{% url 'shipments:calculator' %}" class="btn-cta-secondary">Narxni Hisoblash</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

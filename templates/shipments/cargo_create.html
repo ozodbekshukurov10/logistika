@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}cargo-create-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-road.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light">Yuk joylashtirish</div>
+    <h1 class="page-hero-title" data-gsap="headline">Yuk <em>joylashtirish</em></h1>
+  </div>
+</section>
+
+<section class="cargo-form-section section-padding">
+  <div class="container-xl">
+    <div class="cargo-form-card glass-card" data-gsap="fade-up">
+      <div class="cargo-form-header">
+        <i class="bi bi-box-seam"></i>
+        <h3>Yuk ma'lumotlari</h3>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-row">
+          <div class="form-group form-group--full">
+            <label class="form-label">Yuk nomi *</label>
+            {{ form.title }}
+            <small class="form-text">Yukingizga qisqa va aniq nom bering</small>
+          </div>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label class="form-label">Tavsif *</label>
+          {{ form.description }}
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Yuk turi *</label>
+            {{ form.cargo_type }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Og'irlik (kg) *</label>
+            {{ form.weight_kg }}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Uzunlik (sm)</label>
+            {{ form.length_cm }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kenglik (sm)</label>
+            {{ form.width_cm }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Balandlik (sm)</label>
+            {{ form.height_cm }}
+          </div>
+        </div>
+
+        <hr class="cargo-form-divider">
+
+        <h4 class="cargo-section-subtitle"><i class="bi bi-geo-alt"></i> Jo'natish manzili</h4>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Jo'natish shahri *</label>
+            {{ form.origin_city }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Jo'natish mamlakati *</label>
+            {{ form.origin_country }}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Qabul qilish shahri *</label>
+            {{ form.destination_city }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Qabul qilish mamlakati *</label>
+            {{ form.destination_country }}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Yuk olish sanasi</label>
+            {{ form.pickup_date }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Yetkazish sanasi</label>
+            {{ form.delivery_date }}
+          </div>
+        </div>
+
+        <hr class="cargo-form-divider">
+
+        <h4 class="cargo-section-subtitle"><i class="bi bi-cash-coin"></i> Byudjet</h4>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Minimal byudjet</label>
+            {{ form.budget_min }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Maksimal byudjet</label>
+            {{ form.budget_max }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Valyuta</label>
+            {{ form.currency }}
+          </div>
+        </div>
+
+        <hr class="cargo-form-divider">
+
+        <h4 class="cargo-section-subtitle"><i class="bi bi-exclamation-triangle"></i> Qo'shimcha ma'lumotlar</h4>
+
+        <div class="cargo-flags-row">
+          <label class="flag-checkbox">{{ form.is_fragile }}<span><i class="bi bi-exclamation-diamond"></i> Mo'rt</span></label>
+          <label class="flag-checkbox">{{ form.requires_refrigeration }}<span><i class="bi bi-snow"></i> Sovutish kerak</span></label>
+          <label class="flag-checkbox">{{ form.is_hazardous }}<span><i class="bi bi-radioactive"></i> Xavfli</span></label>
+        </div>
+
+        <hr class="cargo-form-divider">
+
+        <h4 class="cargo-section-subtitle"><i class="bi bi-telephone"></i> Bog'lanish ma'lumotlari</h4>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Telefon</label>
+            {{ form.contact_phone }}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            {{ form.contact_email }}
+          </div>
+        </div>
+
+        {% if form.errors %}
+        <div class="form-error-panel glass-card">
+          <i class="bi bi-exclamation-circle"></i>
+          <div>
+            <p><strong>Iltimos, quyidagi xatolarni to'g'rilang:</strong></p>
+            {% for field in form %}{% for error in field.errors %}<p>{{ field.label }}: {{ error }}</p>{% endfor %}{% endfor %}
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="cargo-form-actions">
+          <a href="{% url 'shipments:my_cargo' %}" class="btn-form-cancel"><i class="bi bi-x"></i> Bekor qilish</a>
+          <button type="submit" class="btn-calc-submit"><i class="bi bi-cloud-upload"></i> Yukni joylashtirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

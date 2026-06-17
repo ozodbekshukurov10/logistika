@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}tracking-page{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-road.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light" data-gsap="fade-up">Real Vaqt Rejimida</div>
+    <h1 class="page-hero-title" data-gsap="headline">Yukingizni <em>Kuzating</em></h1>
+  </div>
+</section>
+
+<!-- TRACKING SEARCH -->
+<section class="tracking-search-section">
+  <div class="container-xl">
+    <div class="tracking-search-card glass-card" data-gsap="fade-up">
+      <form method="get" action="{% url 'shipments:tracking' %}" class="tracking-search-form">
+        <div class="tracking-input-group">
+          <i class="bi bi-search tracking-search-icon"></i>
+          <input
+            type="text"
+            name="tracking_number"
+            value="{{ request.GET.tracking_number }}"
+            placeholder="Kuzatuv raqamini kiriting (masalan: LGXAB123456789)"
+            class="tracking-search-input"
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit" class="tracking-search-btn">
+            <span>Kuzatish</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+        <p class="tracking-hint">Real vaqt rejimida yuk holati va joylashuvini bilish uchun LogiX kuzatuv raqamini kiriting.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% if shipment %}
+<!-- ============================================================ -->
+<!-- SHIPMENT FOUND — RESULT                                      -->
+<!-- ============================================================ -->
+<section class="tracking-result-section section-padding">
+  <div class="container-xl">
+
+    <!-- Status Banner -->
+    <div class="tracking-status-banner glass-card" data-gsap="fade-up">
+      <div class="tracking-banner-left">
+        <div class="tracking-number-label">Kuzatuv Raqami</div>
+        <div class="tracking-number-value">{{ shipment.tracking_number }}</div>
+        <div class="tracking-status-badge status-badge-{{ shipment.status }}">
+          <span class="status-dot"></span>
+          {% if shipment.status == 'created' %}Yaratildi
+          {% elif shipment.status == 'pickup_scheduled' %}Olib ketish rejalashtirildi
+          {% elif shipment.status == 'picked_up' %}Olib ketildi
+          {% elif shipment.status == 'in_transit' %}Yo'lda
+          {% elif shipment.status == 'at_warehouse' %}Omborda
+          {% elif shipment.status == 'out_for_delivery' %}Kuryerda
+          {% elif shipment.status == 'delivered' %}Yetkazildi
+          {% elif shipment.status == 'failed_delivery' %}Yetkazilmadi
+          {% elif shipment.status == 'returned' %}Qaytarildi
+          {% else %}Bekor qilindi{% endif %}
+        </div>
+      </div>
+      <div class="tracking-banner-right">
+        <div class="tracking-info-grid">
+          <div class="tracking-info-item">
+            <i class="bi bi-box-seam"></i>
+            <div>
+              <p class="tinfo-label">Xizmat</p>
+              <p class="tinfo-value">{{ shipment.order.get_service_type_display }}</p>
+            </div>
+          </div>
+          <div class="tracking-info-item">
+            <i class="bi bi-calendar3"></i>
+            <div>
+              <p class="tinfo-label">Sana</p>
+              <p class="tinfo-value">{{ shipment.order.created_at|date:"d M, Y" }}</p>
+            </div>
+          </div>
+          {% if shipment.order.estimated_delivery %}
+          <div class="tracking-info-item">
+            <i class="bi bi-calendar-check"></i>
+            <div>
+              <p class="tinfo-label">Taxminiy Yetkazish</p>
+              <p class="tinfo-value">{{ shipment.order.estimated_delivery|date:"d M, Y" }}</p>
+            </div>
+          </div>
+          {% endif %}
+          {% if shipment.driver %}
+          <div class="tracking-info-item">
+            <i class="bi bi-person-badge"></i>
+            <div>
+              <p class="tinfo-label">Haydovchi</p>
+              <p class="tinfo-value">{{ shipment.driver.user.get_full_name }}</p>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="tracking-progress-wrap glass-card" data-gsap="fade-up">
+      <div class="tracking-progress-steps">
+        <div class="progress-step {% if shipment.get_status_percentage >= 5 %}progress-step--done{% endif %}">
+          <div class="progress-step-dot"><i class="bi bi-plus-circle"></i></div>
+          <span class="progress-step-label">Yaratildi</span>
+        </div>
+        <div class="progress-step {% if shipment.get_status_percentage >= 30 %}progress-step--done{% endif %}">
+          <div class="progress-step-dot"><i class="bi bi-box-arrow-up"></i></div>
+          <span class="progress-step-label">Olib ketildi</span>
+        </div>
+        <div class="progress-step {% if shipment.get_status_percentage >= 50 %}progress-step--done{% endif %}">
+          <div class="progress-step-dot"><i class="bi bi-truck"></i></div>
+          <span class="progress-step-label">Yo'lda</span>
+        </div>
+        <div class="progress-step {% if shipment.get_status_percentage >= 80 %}progress-step--done{% endif %}">
+          <div class="progress-step-dot"><i class="bi bi-geo-alt"></i></div>
+          <span class="progress-step-label">Kuryerda</span>
+        </div>
+        <div class="progress-step {% if shipment.get_status_percentage >= 100 %}progress-step--done{% endif %}">
+          <div class="progress-step-dot"><i class="bi bi-check-circle"></i></div>
+          <span class="progress-step-label">Yetkazildi</span>
+        </div>
+      </div>
+      <div class="tracking-progress-bar">
+        <div class="tracking-progress-fill" style="width: {{ shipment.get_status_percentage }}%"></div>
+      </div>
+    </div>
+
+    <div class="tracking-detail-grid">
+
+      <!-- Timeline -->
+      <div class="tracking-timeline-col">
+        <div class="col-section-title">Yuk Tashuv Xronologiyasi</div>
+        <div class="tracking-timeline glass-card">
+          {% for event in tracking_history %}
+          <div class="tracking-event {% if forloop.first %}tracking-event--latest{% endif %}">
+            <div class="tracking-event-dot {% if forloop.first %}dot-active{% endif %}">
+              {% if forloop.first %}<div class="dot-pulse"></div>{% endif %}
+            </div>
+            <div class="tracking-event-content">
+              <div class="tracking-event-header">
+                <span class="tracking-event-status status-badge-{{ event.status }}">
+                  {% if event.status == 'created' %}Yaratildi
+                  {% elif event.status == 'pickup_scheduled' %}Olib ketish rejalashtirildi
+                  {% elif event.status == 'picked_up' %}Olib ketildi
+                  {% elif event.status == 'in_transit' %}Yo'lda
+                  {% elif event.status == 'at_warehouse' %}Omborda
+                  {% elif event.status == 'out_for_delivery' %}Kuryerda
+                  {% elif event.status == 'delivered' %}Yetkazildi
+                  {% elif event.status == 'failed_delivery' %}Yetkazilmadi
+                  {% elif event.status == 'returned' %}Qaytarildi
+                  {% else %}Bekor qilindi{% endif %}
+                </span>
+                <span class="tracking-event-time">{{ event.created_at|date:"d.m.Y H:i" }}</span>
+              </div>
+              <p class="tracking-event-location"><i class="bi bi-geo-alt"></i> {{ event.location }}</p>
+              <p class="tracking-event-desc">{{ event.description }}</p>
+            </div>
+          </div>
+          {% empty %}
+          <div class="tracking-no-events">
+            <i class="bi bi-clock-history"></i>
+            <p>Xronologiya mavjud emas. Tez kunda yangilanadi.</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Map & Details -->
+      <div class="tracking-map-col">
+        <div class="col-section-title">Hozirgi Joylashuv</div>
+        <div class="tracking-map-card glass-card">
+          <div id="tracking-map" style="height: 320px; border-radius: 10px; overflow:hidden;"></div>
+          {% if shipment.current_location %}
+          <div class="tracking-location-info">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>{{ shipment.current_location }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Cargo Info -->
+        <div class="cargo-info-card glass-card" style="margin-top: 1.5rem;">
+          <div class="col-section-title">Yuk Tafsilotlari</div>
+          <div class="cargo-info-grid">
+            <div class="cargo-info-item">
+              <span class="cargo-label">Qayerdan</span>
+              <span class="cargo-value">{{ shipment.order.pickup_city }}, {{ shipment.order.pickup_country }}</span>
+            </div>
+            <div class="cargo-info-item">
+              <span class="cargo-label">Qayerga</span>
+              <span class="cargo-value">{{ shipment.order.delivery_city }}, {{ shipment.order.delivery_country }}</span>
+            </div>
+            <div class="cargo-info-item">
+              <span class="cargo-label">Og'irligi</span>
+              <span class="cargo-value">{{ shipment.order.weight_kg }} kg</span>
+            </div>
+            <div class="cargo-info-item">
+              <span class="cargo-label">Donalar soni</span>
+              <span class="cargo-value">{{ shipment.order.pieces }}</span>
+            </div>
+            <div class="cargo-info-item">
+              <span class="cargo-label">Ustuvorlik</span>
+              <span class="cargo-value">
+                {% if shipment.order.priority == 'standard' %}Standart
+                {% elif shipment.order.priority == 'express' %}Tezkor
+                {% elif shipment.order.priority == 'overnight' %}Bir sutkada
+                {% else %}Shu kunning o'zida{% endif %}
+              </span>
+            </div>
+            <div class="cargo-info-item">
+              <span class="cargo-label">Buyurtma #</span>
+              <span class="cargo-value">{{ shipment.order.order_number }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% elif request.GET.tracking_number %}
+<!-- NOT FOUND -->
+<section class="section-padding">
+  <div class="container-xl">
+    <div class="not-found-card glass-card" style="text-align:center; padding:4rem 2rem; max-width:600px; margin:0 auto;">
+      <div style="font-size:4rem; color:var(--silver); margin-bottom:1.5rem;"><i class="bi bi-search"></i></div>
+      <h2 style="font-family:var(--font-heading); color:var(--white); margin-bottom:1rem;">Yuk topilmadi</h2>
+      <p style="color:var(--gray-400);">Biz <strong style="color:var(--silver);">{{ request.GET.tracking_number }}</strong> kuzatuv raqami ostida yuk topa olmadik. Iltimos, tekshirib qayta urinib ko'ring.</p>
+      <a href="{% url 'shipments:tracking' %}" class="btn-silver-solid" style="margin-top:2rem; display:inline-flex;">Qayta urinish</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const mapEl = document.getElementById('tracking-map');
+  if (mapEl) {
+    const lat = {{ shipment.current_latitude|default:"20" }};
+    const lng = {{ shipment.current_longitude|default:"0" }};
+    const map = L.map('tracking-map', { center: [lat, lng], zoom: lat !== 20 ? 8 : 2, scrollWheelZoom: false });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    }).addTo(map);
+    if (lat !== 20) {
+      const pulseIcon = L.divIcon({
+        className: '',
+        html: '<div style="width:20px;height:20px;background:#C0C0C0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px rgba(192,192,192,0.9);animation:pulse 1.5s infinite;"></div>',
+        iconSize: [20, 20], iconAnchor: [10, 10],
+      });
+      L.marker([lat, lng], { icon: pulseIcon }).addTo(map)
+        .bindPopup('<strong>{{ shipment.current_location|default:"Yuk manzili" }}</strong>').openPopup();
+    }
+  }
+});
+</script>
+{% endblock %}

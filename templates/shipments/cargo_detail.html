@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}cargo-detail-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-hero.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light">Yuk tafsilotlari</div>
+    <h1 class="page-hero-title" data-gsap="headline">{{ listing.title }}</h1>
+  </div>
+</section>
+
+<section class="cargo-detail-section section-padding">
+  <div class="container-xl">
+    <div class="cargo-detail-grid">
+      <div class="cargo-detail-main glass-card" data-gsap="fade-up">
+        <div class="cargo-detail-header">
+          <span class="cargo-type-badge cargo-type-{{ listing.cargo_type }}">{{ listing.get_cargo_type_display }}</span>
+          <span class="cargo-status status-{{ listing.status }}">{{ listing.get_status_display }}</span>
+        </div>
+        <h2>{{ listing.title }}</h2>
+        <p class="cargo-detail-desc">{{ listing.description|linebreaks }}</p>
+
+        <div class="cargo-detail-route glass-card-inner">
+          <div class="route-point">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div>
+              <strong>Jo'natish joyi</strong>
+              <span>{{ listing.origin_city }}, {{ listing.origin_country }}</span>
+            </div>
+          </div>
+          <div class="route-arrow"><i class="bi bi-arrow-right"></i></div>
+          <div class="route-point">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div>
+              <strong>Yetkazish joyi</strong>
+              <span>{{ listing.destination_city }}, {{ listing.destination_country }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cargo-detail-params">
+          <div class="param-item">
+            <span class="param-label"><i class="bi bi-box"></i> Og'irlik</span>
+            <span class="param-value">{{ listing.weight_kg }} kg</span>
+          </div>
+          {% if listing.length_cm %}
+          <div class="param-item">
+            <span class="param-label"><i class="bi bi-rulers"></i> O'lchamlar</span>
+            <span class="param-value">{{ listing.length_cm }} x {{ listing.width_cm }} x {{ listing.height_cm }} sm</span>
+          </div>
+          {% endif %}
+          {% if listing.pickup_date %}
+          <div class="param-item">
+            <span class="param-label"><i class="bi bi-calendar"></i> Yuk olish sanasi</span>
+            <span class="param-value">{{ listing.pickup_date|date:"d M Y" }}</span>
+          </div>
+          {% endif %}
+          {% if listing.delivery_date %}
+          <div class="param-item">
+            <span class="param-label"><i class="bi bi-calendar-check"></i> Yetkazish sanasi</span>
+            <span class="param-value">{{ listing.delivery_date|date:"d M Y" }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if listing.budget_min or listing.budget_max %}
+        <div class="cargo-detail-budget">
+          <h4><i class="bi bi-cash-coin"></i> Byudjet</h4>
+          <div class="budget-values">
+            {% if listing.budget_min %}<span>Min: {{ listing.budget_min }} {{ listing.currency }}</span>{% endif %}
+            {% if listing.budget_max %}<span>Max: {{ listing.budget_max }} {{ listing.currency }}</span>{% endif %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="cargo-detail-flags">
+          {% if listing.is_fragile %}<span class="flag-tag"><i class="bi bi-exclamation-diamond"></i> Mo'rt</span>{% endif %}
+          {% if listing.requires_refrigeration %}<span class="flag-tag"><i class="bi bi-snow"></i> Sovutish kerak</span>{% endif %}
+          {% if listing.is_hazardous %}<span class="flag-tag"><i class="bi bi-radioactive"></i> Xavfli</span>{% endif %}
+        </div>
+      </div>
+
+      <div class="cargo-detail-side glass-card" data-gsap="fade-up" data-gsap-delay="0.2">
+        <h4><i class="bi bi-person-circle"></i> Yuk egasi</h4>
+        <div class="owner-info">
+          <p><strong>{{ listing.user.username }}</strong></p>
+          <p>{{ listing.user.email }}</p>
+          {% if listing.contact_phone %}<p><i class="bi bi-telephone"></i> {{ listing.contact_phone }}</p>{% endif %}
+          {% if listing.contact_email %}<p><i class="bi bi-envelope"></i> {{ listing.contact_email }}</p>{% endif %}
+        </div>
+
+        {% if user.is_authenticated and user == listing.user %}
+        <div class="owner-actions">
+          <a href="{% url 'shipments:cargo_edit' listing.pk %}" class="btn-form-next"><i class="bi bi-pencil"></i> Tahrirlash</a>
+          <a href="{% url 'shipments:cargo_delete' listing.pk %}" class="btn-form-cancel" onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')"><i class="bi bi-trash"></i> O'chirish</a>
+        </div>
+        {% endif %}
+
+        <hr class="cargo-form-divider">
+
+        <div class="stats-mini">
+          <div class="stat-mini">
+            <i class="bi bi-eye"></i>
+            <span>{{ listing.views_count }} marta ko'rilgan</span>
+          </div>
+          <div class="stat-mini">
+            <i class="bi bi-calendar3"></i>
+            <span>{{ listing.created_at|date:"d M Y" }} da joylashtirilgan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

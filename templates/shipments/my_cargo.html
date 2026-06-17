@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}my-cargo-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-road.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light">Mening yuklarim</div>
+    <h1 class="page-hero-title" data-gsap="headline">Mening <em>yuklarim</em></h1>
+  </div>
+</section>
+
+<section class="my-cargo-section section-padding">
+  <div class="container-xl">
+    <div class="my-cargo-toolbar" data-gsap="fade-up">
+      <h3><i class="bi bi-box-seam"></i> Mening yuk e'lonlarim ({{ listings|length }})</h3>
+      <a href="{% url 'shipments:cargo_create' %}" class="btn-calc-submit"><i class="bi bi-plus-lg"></i> Yangi yuk joylashtirish</a>
+    </div>
+
+    {% if listings %}
+    <div class="my-cargo-list" data-gsap="fade-up">
+      <div class="my-cargo-table-wrap glass-card">
+        <table class="my-cargo-table">
+          <thead>
+            <tr>
+              <th>Yuk nomi</th>
+              <th>Jo'natish</th>
+              <th>Yetkazish</th>
+              <th>Og'irlik</th>
+              <th>Holat</th>
+              <th>Sana</th>
+              <th>Amallar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for listing in listings %}
+            <tr>
+              <td><a href="{% url 'shipments:cargo_detail' listing.pk %}" class="cargo-link">{{ listing.title }}</a></td>
+              <td>{{ listing.origin_city }}</td>
+              <td>{{ listing.destination_city }}</td>
+              <td>{{ listing.weight_kg }} kg</td>
+              <td><span class="cargo-status status-{{ listing.status }}">{{ listing.get_status_display }}</span></td>
+              <td>{{ listing.created_at|date:"d.m.Y" }}</td>
+              <td class="actions-cell">
+                <a href="{% url 'shipments:cargo_detail' listing.pk %}" class="action-btn" title="Ko'rish"><i class="bi bi-eye"></i></a>
+                <a href="{% url 'shipments:cargo_edit' listing.pk %}" class="action-btn" title="Tahrirlash"><i class="bi bi-pencil"></i></a>
+                <a href="{% url 'shipments:cargo_delete' listing.pk %}" class="action-btn action-delete" title="O'chirish" onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="cargo-empty glass-card" data-gsap="fade-up">
+      <i class="bi bi-inbox"></i>
+      <h3>Sizda hali yuklar yo'q</h3>
+      <p>Birinchi yuk e'loningizni joylashtiring.</p>
+      <a href="{% url 'shipments:cargo_create' %}" class="btn-calc-submit"><i class="bi bi-plus-lg"></i> Yuk joylashtirish</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

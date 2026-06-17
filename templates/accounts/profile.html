@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}dashboard-page profile-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar" id="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-user-avatar">
+        {% if user.profile.avatar %}
+          <img src="{{ user.profile.avatar.url }}" alt="{{ user.get_full_name }}" />
+        {% else %}
+          <div class="avatar-placeholder"><i class="bi bi-person"></i></div>
+        {% endif %}
+      </div>
+      <div class="sidebar-user-info">
+        <p class="sidebar-user-name">{{ user.get_full_name|default:user.username }}</p>
+        <p class="sidebar-user-role">{{ user.profile.get_role_display }}</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          {% if user.profile.role == 'driver' %}
+          <a href="{% url 'dashboard:driver' %}"><i class="bi bi-speedometer2"></i><span>Kabinet</span></a>
+          {% elif user.is_staff or user.profile.role == 'admin' %}
+          <a href="{% url 'dashboard:admin' %}"><i class="bi bi-speedometer2"></i><span>Kabinet</span></a>
+          {% else %}
+          <a href="{% url 'dashboard:customer' %}"><i class="bi bi-speedometer2"></i><span>Kabinet</span></a>
+          {% endif %}
+        </li>
+        <li class="active"><a href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i><span>Mening profilim</span></a></li>
+        <li><a href="{% url 'accounts:change_password' %}"><i class="bi bi-shield-lock"></i><span>Parolni o'zgartirish</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-logout-btn"><i class="bi bi-box-arrow-right"></i> Chiqish</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Main Profile Content -->
+  <main class="dashboard-main">
+    <div class="dashboard-topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-title">
+        <h1 class="dashboard-page-title">Profil sozlamalari</h1>
+        <p class="dashboard-breadcrumb">Shaxsiy ma'lumotlaringizni boshqaring.</p>
+      </div>
+    </div>
+
+    {% if messages %}
+      <div class="auth-alerts" style="margin-bottom: 2rem;">
+        {% for message in messages %}
+          <div class="logix-alert logix-alert-{{ message.tags }}">
+            <i class="bi bi-check-circle"></i>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="profile-settings-grid">
+      <!-- Forms Card -->
+      <div class="glass-card profile-card" data-gsap="fade-up">
+        <h3 class="profile-section-title"><i class="bi bi-person-fill-gear"></i> Hisob ma'lumotlari</h3>
+        
+        <form method="post" enctype="multipart/form-data" class="profile-form">
+          {% csrf_token %}
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Foydalanuvchi nomi</label>
+              <input type="text" class="logix-input" value="{{ user.username }}" disabled style="opacity: 0.6;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email manzil</label>
+              {{ profile_form.email }}
+              {% if profile_form.email.errors %}<span class="form-error">{{ profile_form.email.errors.0 }}</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ism</label>
+              {{ profile_form.first_name }}
+              {% if profile_form.first_name.errors %}<span class="form-error">{{ profile_form.first_name.errors.0 }}</span>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Familiya</label>
+              {{ profile_form.last_name }}
+              {% if profile_form.last_name.errors %}<span class="form-error">{{ profile_form.last_name.errors.0 }}</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefon raqam</label>
+              {{ extended_form.phone_number }}
+              {% if extended_form.phone_number.errors %}<span class="form-error">{{ extended_form.phone_number.errors.0 }}</span>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kompaniya nomi</label>
+              {{ extended_form.company_name }}
+              {% if extended_form.company_name.errors %}<span class="form-error">{{ extended_form.company_name.errors.0 }}</span>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-group">
+              <label class="form-label">Profil rasmi</label>
+            <div class="avatar-upload-wrap">
+              {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="profile-avatar-preview" />
+              {% else %}
+                <div class="profile-avatar-placeholder"><i class="bi bi-person"></i></div>
+              {% endif %}
+              <div class="avatar-file-input">
+                {{ extended_form.avatar }}
+                <p class="avatar-upload-hint">JPG yoki PNG yuklang. Maks 2MB.</p>
+              </div>
+            </div>
+            {% if extended_form.avatar.errors %}<span class="form-error">{{ extended_form.avatar.errors.0 }}</span>{% endif %}
+          </div>
+
+          <button type="submit" class="btn-calc-submit">
+            <i class="bi bi-save"></i>
+            O'zgarishlarni saqlash
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Actions / Status Card -->
+      <div class="glass-card profile-status-card" data-gsap="fade-up" data-delay="0.1">
+        <h3 class="profile-section-title"><i class="bi bi-shield-check"></i> Xavfsizlik</h3>
+        <div class="profile-status-body">
+          <div class="status-info-row">
+            <span>Rol turi</span>
+            <span class="status-badge-sm status-active">{{ user.profile.get_role_display }}</span>
+          </div>
+          <div class="status-info-row">
+            <span>Hisob holati</span>
+            <span class="status-badge-sm status-delivered">Tasdiqlangan</span>
+          </div>
+          <div class="status-info-row">
+            <span>Ro'yxatdan o'tilgan</span>
+            <span>{{ user.date_joined|date:"F d, Y" }}</span>
+          </div>
+          <div class="status-info-row">
+            <span>Oxirgi kirish</span>
+            <span>{{ user.last_login|date:"M d, H:i" }}</span>
+          </div>
+          
+          <div class="profile-security-actions" style="margin-top: 2rem; border-top: 1px solid var(--gray-800); padding-top: 1.5rem;">
+            <h4>Hisobingizni himoya qilishni xohlaysizmi?</h4>
+            <p style="color: var(--gray-400); font-size: 0.9rem; margin-bottom: 1.5rem;">Yuklaringizni himoya qilish uchun parolingizni muntazam yangilab turing.</p>
+            <a href="{% url 'accounts:change_password' %}" class="btn-outline-silver" style="display: flex; justify-content: center; width: 100%;">
+              <i class="bi bi-lock" style="margin-right: 0.5rem;"></i> Parolni o'zgartirish
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+  document.getElementById('dashboard-sidebar').classList.toggle('open');
+});
+</script>
+{% endblock %}

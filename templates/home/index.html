@@ -1,0 +1,557 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================ -->
+<!-- HERO SECTION — Full-Screen Video Background                  -->
+<!-- ============================================================ -->
+<section class="hero-section" id="hero">
+  <!-- Video Background -->
+  <div class="hero-video-wrapper">
+    <video class="hero-video" autoplay muted loop playsinline poster="{% static 'images/logistics-hero.svg' %}">
+      <source src="https://videos.pexels.com/video-files/3045163/3045163-uhd_2560_1440_25fps.mp4" type="video/mp4" />
+      <source src="https://videos.pexels.com/video-files/2053100/2053100-hd_1920_1080_24fps.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-video-overlay"></div>
+  </div>
+
+  <!-- Horizontal scan line accent -->
+  <div class="hero-scanline"></div>
+
+  <!-- Hero Content -->
+  <div class="hero-content">
+    <div class="hero-badge" data-gsap="fade-up" data-delay="0">
+      <span class="badge-dot"></span>
+      <span>Global Logistika Tarmog'i — 85 Ta Mamlakat</span>
+    </div>
+
+    <h1 class="hero-headline" data-gsap="headline">
+      <span class="hero-line hero-line--1">Kelajak</span>
+      <span class="hero-line hero-line--2">Logistikasini</span>
+      <span class="hero-line hero-line--3 silver-text">Harakatlantiramiz</span>
+    </h1>
+
+    <p class="hero-sub" data-gsap="fade-up" data-delay="0.8">
+      Yetkazishda yuqori aniqlik. Global qamrov. Murosasiz ishonchlilik.<br/>
+      Sizning yukingiz. Bizning mas'uliyatimiz. Har bir mil va masofada.
+    </p>
+
+    <div class="hero-actions" data-gsap="fade-up" data-delay="1.1">
+      <a href="{% url 'shipments:create' %}" class="btn-hero-primary">
+        <span>Yukga Buyurtma Berish</span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+      <a href="{% url 'shipments:tracking' %}" class="btn-hero-secondary">
+        <i class="bi bi-search"></i>
+        <span>Yukni Kuzatish</span>
+      </a>
+    </div>
+
+    <!-- Inline Tracking Bar -->
+    <div class="hero-track-bar" data-gsap="fade-up" data-delay="1.4">
+      <form action="{% url 'shipments:tracking' %}" method="get" class="hero-track-form">
+        <i class="bi bi-geo-alt-fill track-icon"></i>
+        <input type="text" name="tracking_number" placeholder="Kuzatuv raqamini kiriting (masalan: LGXAB123456)" class="hero-track-input" />
+        <button type="submit" class="hero-track-btn">Kuzatish <i class="bi bi-arrow-right-short"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Pastga Varaqlang</span>
+  </div>
+
+  <!-- Stats Strip at bottom of hero -->
+  <div class="hero-stats-strip">
+    <div class="hero-stat" data-counter="{{ stats.shipments }}">
+      <span class="stat-number" data-target="{{ stats.shipments }}">0</span>
+      <span class="stat-label">Yetkazilgan Yuklar</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat" data-counter="{{ stats.countries }}">
+      <span class="stat-number" data-target="{{ stats.countries }}">0</span>
+      <span class="stat-label">Mamlakatlar</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat" data-counter="{{ stats.clients }}">
+      <span class="stat-number" data-target="{{ stats.clients }}">0</span>
+      <span class="stat-label">Mijozlar Ishonchi</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat" data-counter="{{ stats.years }}">
+      <span class="stat-number" data-target="{{ stats.years }}">0</span>
+      <span class="stat-label">Yillik Mukammallik</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- MARQUEE STRIP                                                -->
+<!-- ============================================================ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <span>Avtomobil Yuklari</span><span class="marquee-dot">·</span>
+      <span>Havo Yuklari</span><span class="marquee-dot">·</span>
+      <span>Dengiz Yuklari</span><span class="marquee-dot">·</span>
+      <span>Temir Yo'l Yuklari</span><span class="marquee-dot">·</span>
+      <span>Tezkor Yetkazish</span><span class="marquee-dot">·</span>
+      <span>Bojxona Ko'rigi</span><span class="marquee-dot">·</span>
+      <span>Omborxona</span><span class="marquee-dot">·</span>
+      <span>Global Qamrov</span><span class="marquee-dot">·</span>
+      <span>Avtomobil Yuklari</span><span class="marquee-dot">·</span>
+      <span>Havo Yuklari</span><span class="marquee-dot">·</span>
+      <span>Dengiz Yuklari</span><span class="marquee-dot">·</span>
+      <span>Temir Yo'l Yuklari</span><span class="marquee-dot">·</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- SERVICES SECTION                                             -->
+<!-- ============================================================ -->
+<section class="services-section section-padding" id="services">
+  <div class="container-xl">
+    <div class="section-header" data-gsap="section-header">
+      <div class="section-label">Bizning Xizmatlar</div>
+      <h2 class="section-title">Keng Qamrovli Logistika<br/><em>Yechimlari</em></h2>
+      <p class="section-subtitle">Kichik posilkalardan tortib ulkan yuk konteynerlarigacha — barcha o'lchamdagi logistika ehtiyojlaringizni mukammal hal qilamiz.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card glass-card" data-gsap="card" data-delay="0">
+        <div class="service-icon-wrap"><i class="bi bi-truck"></i></div>
+        <h3 class="service-title">Avtomobil Yuklari</h3>
+        <p class="service-desc">Qit'alararo yo'nalishlarda to'liq (FTL) va qisman (LTL) yuk tashuvlari, GPS rejimida doimiy kuzatuv.</p>
+        <a href="{% url 'content:services' %}#road" class="service-link">Batafsil <i class="bi bi-arrow-right"></i></a>
+        <div class="service-card-glow"></div>
+      </div>
+
+      <div class="service-card glass-card" data-gsap="card" data-delay="0.1">
+        <div class="service-icon-wrap"><i class="bi bi-airplane"></i></div>
+        <h3 class="service-title">Havo Yuklari</h3>
+        <p class="service-desc">Eshikdan-eshikkacha tezkor yetkazish xizmatlari va bojxona ko'rigidan to'liq o'tkazish kafolati.</p>
+        <a href="{% url 'content:services' %}#air" class="service-link">Batafsil <i class="bi bi-arrow-right"></i></a>
+        <div class="service-card-glow"></div>
+      </div>
+
+      <div class="service-card glass-card" data-gsap="card" data-delay="0.2">
+        <div class="service-icon-wrap"><i class="bi bi-water"></i></div>
+        <h3 class="service-title">Dengiz Yuklari</h3>
+        <p class="service-desc">Yirik hajmdagi yuklarni eng optimal narxlarda yirik dengiz yo'laklari orqali xavfsiz yetkazish.</p>
+        <a href="{% url 'content:services' %}#sea" class="service-link">Batafsil <i class="bi bi-arrow-right"></i></a>
+        <div class="service-card-glow"></div>
+      </div>
+
+      <div class="service-card glass-card" data-gsap="card" data-delay="0.3">
+        <div class="service-icon-wrap"><i class="bi bi-train-front"></i></div>
+        <h3 class="service-title">Temir Yo'l Yuklari</h3>
+        <p class="service-desc">Ekologik toza va xarajat jihatidan eng qulay temir yo'l tarmoqlari orqali xavfsiz qatnovlar.</p>
+        <a href="{% url 'content:services' %}#rail" class="service-link">Batafsil <i class="bi bi-arrow-right"></i></a>
+        <div class="service-card-glow"></div>
+      </div>
+
+      <div class="service-card glass-card" data-gsap="card" data-delay="0.4">
+        <div class="service-icon-wrap"><i class="bi bi-building"></i></div>
+        <h3 class="service-title">Omborxona</h3>
+        <p class="service-desc">Zamonaviy omborlar tarmog'ida tovarlarni xavfsiz saqlash, qadoqlash va buyurtmalarni saralash.</p>
+        <a href="{% url 'content:services' %}#warehousing" class="service-link">Batafsil <i class="bi bi-arrow-right"></i></a>
+        <div class="service-card-glow"></div>
+      </div>
+
+      <div class="service-card glass-card service-card--cta" data-gsap="card" data-delay="0.5">
+        <div class="service-cta-inner">
+          <h3>Maxsus Yechim Kerakmi?</h3>
+          <p>Biznesingiz ehtiyojlariga moslashtirilgan shaxsiy logistika strategiyasini tuzib beramiz.</p>
+          <a href="{% url 'content:contact' %}" class="btn-silver-outline">Narx Olish</a>
+        </div>
+        <div class="service-card-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- CINEMATIC PARALLAX SECTION                                   -->
+<!-- ============================================================ -->
+<section class="parallax-section" id="parallax-section">
+  <div class="parallax-bg" data-gsap="parallax"
+       style="background-image: url('{% static 'images/logistics-road.svg' %}')">
+  </div>
+  <div class="parallax-overlay"></div>
+  <div class="parallax-content">
+    <div class="container-xl">
+      <div class="parallax-text-wrap">
+        <div class="section-label light">Bizning Va'da</div>
+        <h2 class="parallax-headline" data-gsap="text-reveal">
+          Keng Qamrovli Aniqlik.<br/>
+          <em>Yurakdagi Ishonch.</em>
+        </h2>
+        <p class="parallax-sub">Har bir buyurtma ortida bizning 15 yillik obro'imiz — yuqori andozalar, intellektual marshrutlash tizimlari va mijozlar muvaffaqiyatiga sodiqligimiz turibdi.</p>
+        <a href="{% url 'content:about' %}" class="btn-outline-light">Hikoyamizni O'qing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- WORLD MAP SECTION                                            -->
+<!-- ============================================================ -->
+<section class="map-section section-padding" id="world-map">
+  <div class="container-xl">
+    <div class="section-header" data-gsap="section-header">
+      <div class="section-label">Global Tarmoq</div>
+      <h2 class="section-title">Biz 85 ta Mamlakatda<br/><em>Xizmat Ko'rsatamiz</em></h2>
+      <p class="section-subtitle">Hamkorlik va yetkazib berish tarmoqlarimiz barcha yirik global bozorlar va qit'alarni qamrab olgan.</p>
+    </div>
+    <div class="map-wrapper glass-card" data-gsap="fade-up">
+      <div id="world-map-container" style="height: 480px; border-radius: 12px; overflow: hidden;"></div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot legend-dot--hub"></span>Bosh Xab</div>
+        <div class="legend-item"><span class="legend-dot legend-dot--warehouse"></span>Omborxona</div>
+        <div class="legend-item"><span class="legend-dot legend-dot--agent"></span>Hamkorlik Tarmog'i</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- WHY LOGIX — FEATURES GRID                                    -->
+<!-- ============================================================ -->
+<section class="features-section section-padding" id="why-logix">
+  <div class="container-xl">
+    <div class="features-inner">
+      <div class="features-text" data-gsap="slide-right">
+        <div class="section-label">Nega LogiX</div>
+        <h2 class="section-title">Boshqalar Intiladigan<br/><em>Oliy Andoza</em></h2>
+        <p class="section-subtitle">Professionallar tomonidan asos solingan tizim. Har bir funksiya yuqori samaradorlik va aniqlik uchun sozlangan.</p>
+        <a href="{% url 'content:about' %}" class="btn-silver-outline" style="margin-top:2rem;">Hikoyamiz</a>
+      </div>
+
+      <div class="features-grid" data-gsap="slide-left">
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <div class="feature-text">
+            <h4>Sug'urtalangan Yuklar</h4>
+            <p>Barcha yuklar to'liq sug'urtalanadi va kafolatlar bilan ta'minlanadi.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-broadcast"></i></div>
+          <div class="feature-text">
+            <h4>Real Vaqtda Kuzatish</h4>
+            <p>GPS yordamida real vaqt rejimida yuk joylashuvini doimiy kuzatib borish.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-clock-history"></i></div>
+          <div class="feature-text">
+            <h4>O'z Vaqtida Yetkazish</h4>
+            <p>99.4% yuklarni o'z vaqtida, hech qanday yo'qotishlarsiz yetkazib berish darajasi.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-headset"></i></div>
+          <div class="feature-text">
+            <h4>24/7 Qo'llab-quvvatlash</h4>
+            <p>Sizga shaxsan biriktirilgan operatorlar va tunu kun ishlaydigan aloqa markazi.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-file-earmark-text"></i></div>
+          <div class="feature-text">
+            <h4>Raqamli Hujjatlar</h4>
+            <p>Qog'ozbozliksiz, barcha deklaratsiyalar va hisob-fakturalarni onlayn rasmiylashtirish.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon"><i class="bi bi-leaf"></i></div>
+          <div class="feature-text">
+            <h4>Ekologik Logistika</h4>
+            <p>Uglerod chiqindilarini kamaytirishga qaratilgan yashil transport dasturlari.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- STATS COUNTER SECTION                                        -->
+<!-- ============================================================ -->
+<section class="stats-section" id="stats">
+  <div class="stats-bg" style="background-image:url('{% static 'images/logistics-warehouse.svg' %}')"></div>
+  <div class="stats-overlay"></div>
+  <div class="container-xl stats-content">
+    <div class="stats-main-grid">
+      <div class="stat-main-item" data-gsap="counter">
+        <span class="stat-big-number counter-animate" data-target="{{ stats.shipments }}">0</span>
+        <span class="stat-plus">+</span>
+        <p class="stat-main-label">Yetkazilgan Yuklar</p>
+        <p class="stat-main-sub">85 ta mamlakat va 6 ta qit'a bo'ylab</p>
+      </div>
+      <div class="stat-divider-v"></div>
+      <div class="stat-main-item" data-gsap="counter">
+        <span class="stat-big-number counter-animate" data-target="99">0</span>
+        <span class="stat-plus">%</span>
+        <p class="stat-main-label">O'z Vaqtida Yetkazish</p>
+        <p class="stat-main-sub">Sohadagi eng yuqori ishonchlilik ko'rsatkichi</p>
+      </div>
+      <div class="stat-divider-v"></div>
+      <div class="stat-main-item" data-gsap="counter">
+        <span class="stat-big-number counter-animate" data-target="{{ stats.clients }}">0</span>
+        <span class="stat-plus">+</span>
+        <p class="stat-main-label">Faol Mijozlar</p>
+        <p class="stat-main-sub">Kichik korxonalardan tortib yirik transmilliy kompaniyalargacha</p>
+      </div>
+      <div class="stat-divider-v"></div>
+      <div class="stat-main-item" data-gsap="counter">
+        <span class="stat-big-number counter-animate" data-target="{{ stats.years }}">0</span>
+        <span class="stat-plus">yil</span>
+        <p class="stat-main-label">Yillik Tajriba</p>
+        <p class="stat-main-sub">Ishonch va yuqori andozalar asosiga qurilgan meros</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- TESTIMONIALS                                                 -->
+<!-- ============================================================ -->
+<section class="testimonials-section section-padding" id="testimonials">
+  <div class="container-xl">
+    <div class="section-header" data-gsap="section-header">
+      <div class="section-label">Sharhlar</div>
+      <h2 class="section-title">Soha Yetakchilari<br/><em>Biz Haqimizda</em></h2>
+    </div>
+
+    <div class="testimonials-carousel" id="testimonials-carousel">
+      {% if testimonials %}
+        {% for t in testimonials %}
+        <div class="testimonial-slide glass-card" data-gsap="card" data-delay="{{ forloop.counter0|floatformat:'1' }}">
+          <div class="testimonial-stars">
+            {% for i in "12345" %}
+            <i class="bi bi-star-fill {% if forloop.counter <= t.rating %}star-active{% endif %}"></i>
+            {% endfor %}
+          </div>
+          <blockquote class="testimonial-quote">"{{ t.quote }}"</blockquote>
+          <div class="testimonial-author">
+            <img src="{{ t.get_avatar_url }}" alt="{{ t.author_name }}" class="testimonial-avatar" />
+            <div>
+              <p class="testimonial-name">{{ t.author_name }}</p>
+              <p class="testimonial-role">{{ t.author_title }}{% if t.author_company %}, {{ t.author_company }}{% endif %}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <!-- Default testimonials when DB is empty -->
+        <div class="testimonial-slide glass-card">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill star-active"></i><i class="bi bi-star-fill star-active"></i>
+            <i class="bi bi-star-fill star-active"></i><i class="bi bi-star-fill star-active"></i>
+            <i class="bi bi-star-fill star-active"></i>
+          </div>
+          <blockquote class="testimonial-quote">"LogiX ta'minot zanjirimizni to'liq o'zgartirdi. Ularning aniqligi, texnologiyalari va mijozga bo'lgan munosabati sohada tengsiz."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar-placeholder"><i class="bi bi-person"></i></div>
+            <div>
+              <p class="testimonial-name">Alexandra Chen</p>
+              <p class="testimonial-role">Operatsiyalar bo'yicha VP, TechFlow Inc.</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide glass-card">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill star-active"></i><i class="bi bi-star-fill star-active"></i>
+            <i class="bi bi-star-fill star-active"></i><i class="bi bi-star-fill star-active"></i>
+            <i class="bi bi-star-fill star-active"></i>
+          </div>
+          <blockquote class="testimonial-quote">"Birinchi yetkazib berishdanoq LogiX-ning farqini sezdik. Real vaqtda kuzatuv, faol muloqot va kutilmagan hodisalarsiz xavfsizlik."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar-placeholder"><i class="bi bi-person"></i></div>
+            <div>
+              <p class="testimonial-name">Marcus Bergström</p>
+              <p class="testimonial-role">Bosh Direktor, Nordic Exports AB</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide glass-card">
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill star-active"></i><i class="bi bi-star-fill star-active"></i>
+            <i class="bi bi-star-fill star-active"></i><i class="bi bi-star-fill star-active"></i>
+            <i class="bi bi-star-fill star-active"></i>
+          </div>
+          <blockquote class="testimonial-quote">"Shaxsiy kabinetning o'zi bizga haftasiga kamida 12 soat vaqt tejash imkonini berdi. Logistika mana shunday oson va mukammal bo'lishi kerak."</blockquote>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar-placeholder"><i class="bi bi-person"></i></div>
+            <div>
+              <p class="testimonial-name">Priya Sharma</p>
+              <p class="testimonial-role">Logistika bo'yicha direktor, Global Retail Co.</p>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Carousel Controls -->
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prev-testimonial"><i class="bi bi-arrow-left"></i></button>
+      <div class="carousel-dots" id="testimonial-dots"></div>
+      <button class="carousel-btn" id="next-testimonial"><i class="bi bi-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- LATEST NEWS                                                  -->
+<!-- ============================================================ -->
+{% if latest_news %}
+<section class="news-section section-padding" id="latest-news">
+  <div class="container-xl">
+    <div class="section-header" data-gsap="section-header">
+      <div class="section-label">Yangiliklar va Tahlillar</div>
+      <h2 class="section-title">Doimo Xabardor<em>Bo'ling</em></h2>
+    </div>
+    <div class="news-grid">
+      {% for article in latest_news %}
+      <article class="news-card glass-card" data-gsap="card" data-delay="{{ forloop.counter0 }}0">
+        <div class="news-img-wrap">
+          <img src="{{ article.get_image_url }}" alt="{{ article.title }}" class="news-img" loading="lazy" />
+          <span class="news-category-badge">Yangiliklar</span>
+        </div>
+        <div class="news-content">
+          <p class="news-date">{{ article.published_at|date:"d M, Y" }}</p>
+          <h3 class="news-title"><a href="{% url 'content:news_detail' article.slug %}">{{ article.title }}</a></h3>
+          <p class="news-excerpt">{{ article.excerpt|truncatechars:120 }}</p>
+          <a href="{% url 'content:news_detail' article.slug %}" class="news-read-more">Maqolani O'qish <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="section-cta" style="text-align:center; margin-top:3rem;">
+      <a href="{% url 'content:news' %}" class="btn-silver-outline">Barcha Maqolalar</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- ============================================================ -->
+<!-- FINAL CTA SECTION                                            -->
+<!-- ============================================================ -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg" style="background-image:url('{% static 'images/logistics-hero.svg' %}')"></div>
+  <div class="cta-overlay"></div>
+  <div class="container-xl cta-content">
+    <div class="cta-inner" data-gsap="fade-up">
+      <div class="section-label light">Yuk Tashishga Tayyormisiz?</div>
+      <h2 class="cta-headline">Logistika Sayohatini<br/><em>Bugunoq Boshlang</em></h2>
+      <p class="cta-sub">Birlashgan 3200 dan ortiq yirik korxonalar safiga qo'shiling va ishonchli yetkazib berishdan bahramand bo'ling.</p>
+      <div class="cta-actions">
+        <a href="{% url 'shipments:create' %}" class="btn-cta-primary">
+          <span>Yuk Buyurtma Berish</span>
+          <i class="bi bi-arrow-right-circle-fill"></i>
+        </a>
+        <a href="{% url 'content:contact' %}" class="btn-cta-secondary">Narx Hisoblash</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+// World Map
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.getElementById('world-map-container')) {
+    const map = L.map('world-map-container', {
+      center: [20, 0],
+      zoom: 2,
+      zoomControl: true,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 20,
+    }).addTo(map);
+
+    // Major hubs
+    const hubs = [
+      { lat: 40.7128, lng: -74.0060, name: 'New York Hub', type: 'hub' },
+      { lat: 51.5074, lng: -0.1278, name: 'London Hub', type: 'hub' },
+      { lat: 52.5200, lng: 13.4050, name: 'Berlin Hub', type: 'hub' },
+      { lat: 48.8566, lng: 2.3522, name: 'Paris Hub', type: 'hub' },
+      { lat: 25.2048, lng: 55.2708, name: 'Dubai Hub', type: 'hub' },
+      { lat: 1.3521, lng: 103.8198, name: 'Singapore Hub', type: 'hub' },
+      { lat: 39.9042, lng: 116.4074, name: 'Beijing Hub', type: 'hub' },
+      { lat: 35.6762, lng: 139.6503, name: 'Tokyo Hub', type: 'hub' },
+      { lat: -33.8688, lng: 151.2093, name: 'Sydney Hub', type: 'hub' },
+      { lat: -23.5505, lng: -46.6333, name: 'São Paulo Hub', type: 'hub' },
+      { lat: 41.2995, lng: 69.2401, name: 'Tashkent Hub', type: 'hub' },
+      { lat: 51.1801, lng: 71.4460, name: 'Nur-Sultan Hub', type: 'hub' },
+    ];
+
+    const hubIcon = L.divIcon({
+      className: '',
+      html: '<div style="width:12px;height:12px;background:#C0C0C0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px rgba(192,192,192,0.8);"></div>',
+      iconSize: [12, 12], iconAnchor: [6, 6],
+    });
+
+    hubs.forEach(h => {
+      L.marker([h.lat, h.lng], { icon: hubIcon })
+        .bindPopup(`<div style="color:#000;font-family:Inter;font-size:13px;"><strong>${h.name}</strong><br/>LogiX Hub</div>`)
+        .addTo(map);
+    });
+  }
+
+  // Testimonials Carousel
+  const slides = document.querySelectorAll('.testimonial-slide');
+  let current = 0;
+  const dotsContainer = document.getElementById('testimonial-dots');
+
+  if (slides.length > 0 && dotsContainer) {
+    // Create dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.classList.add('carousel-dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goTo(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      document.querySelectorAll('.carousel-dot')[current].classList.remove('active');
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      document.querySelectorAll('.carousel-dot')[current].classList.add('active');
+    }
+
+    slides[0].classList.add('active');
+    document.getElementById('prev-testimonial')?.addEventListener('click', () => goTo(current - 1));
+    document.getElementById('next-testimonial')?.addEventListener('click', () => goTo(current + 1));
+
+    // Auto-advance
+    setInterval(() => goTo(current + 1), 6000);
+  }
+});
+</script>
+{% endblock %}

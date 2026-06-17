@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_class %}news-page{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-hero.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light" data-gsap="fade-up">Logistika va ta'minot zanjiri</div>
+    <h1 class="page-hero-title" data-gsap="headline">Yangiliklar &amp; <em>Tahlillar</em></h1>
+    <p class="page-hero-sub" data-gsap="fade-up" data-delay="0.4">Yetakchi sanoat tahlillari va kompaniya yangiliklari.</p>
+  </div>
+</section>
+
+<!-- CATEGORY FILTER STICKY NAV -->
+<nav class="services-sticky-nav" id="news-categories-nav">
+  <div class="container-xl">
+    <ul class="services-nav-list">
+      <li><a href="{% url 'content:news' %}" class="services-nav-link {% if not current_category %}active{% endif %}">Barcha maqolalar</a></li>
+      {% for val, label in categories %}
+      <li><a href="{% url 'content:news' %}?category={{ val }}" class="services-nav-link {% if current_category == val %}active{% endif %}">{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+
+<!-- NEWS GRID SECTION -->
+<section class="news-list-section section-padding">
+  <div class="container-xl">
+    
+    {% if articles %}
+    <div class="news-grid">
+      {% for article in articles %}
+      <article class="news-card glass-card" data-gsap="card" data-delay="{{ forloop.counter0 }}0">
+        <div class="news-img-wrap">
+          <img src="{{ article.get_image_url }}" alt="{{ article.title }}" class="news-img" loading="lazy" />
+          <span class="news-category-badge">{{ article.get_category_display }}</span>
+        </div>
+        <div class="news-content">
+          <p class="news-date">{{ article.published_at|date:"d.m.Y" }} · {{ article.views_count }} ko'rish</p>
+          <h3 class="news-title"><a href="{% url 'content:news_detail' article.slug %}">{{ article.title }}</a></h3>
+          <p class="news-excerpt">{{ article.excerpt|truncatechars:150 }}</p>
+          <a href="{% url 'content:news_detail' article.slug %}" class="news-read-more">O'qish <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state glass-card" style="text-align:center; padding: 5rem 2rem;">
+      <i class="bi bi-journal-x" style="font-size: 4rem; color: var(--silver); margin-bottom: 1.5rem;"></i>
+      <h3>Maqolalar topilmadi</h3>
+      <p style="color:var(--gray-400);">Bu turdagi maqolalar hozircha yo'q. Tez orada qaytib keling!</p>
+      <a href="{% url 'content:news' %}" class="btn-silver-solid" style="margin-top: 1.5rem; display: inline-flex;">Barcha maqolalar</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- NEWSLETTER CTA -->
+<section class="cta-section cta-section--compact">
+  <div class="cta-bg" style="background-image:url('{% static 'images/logistics-warehouse.svg' %}')"></div>
+  <div class="cta-overlay"></div>
+  <div class="container-xl cta-content">
+    <div class="cta-inner" data-gsap="fade-up" style="max-width: 600px;">
+      <h2 class="cta-headline" style="font-size: 2.2rem; margin-bottom: 0.5rem;">Obuna bo'ling <em>Yangiliklarga</em></h2>
+      <p class="cta-sub" style="margin-bottom: 1.5rem;">Haftalik sanoat hisobotlari va kompaniya yangiliklarini oling.</p>
+      <form class="hero-track-form" style="max-width: 500px; margin: 0 auto;">
+        <input type="email" placeholder="Email manzilingiz" class="hero-track-input" required />
+        <button type="submit" class="hero-track-btn">Obuna bo'lish</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

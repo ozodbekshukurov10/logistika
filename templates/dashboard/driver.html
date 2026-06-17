@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block body_class %}dashboard-page driver-dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-user-avatar">
+        {% if user.profile.avatar %}<img src="{{ user.profile.avatar.url }}" alt="Driver" />
+        {% else %}<div class="avatar-placeholder"><i class="bi bi-person-badge"></i></div>{% endif %}
+      </div>
+      <div class="sidebar-user-info">
+        <p class="sidebar-user-name">{{ user.get_full_name }}</p>
+        <p class="sidebar-user-role">
+          <span class="driver-status-dot status-{{ driver.status|default:'available' }}"></span>
+          {{ driver.get_status_display|default:"Driver" }}
+        </p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="active"><a href="{% url 'dashboard:driver' %}"><i class="bi bi-speedometer2"></i><span>Umumiy</span></a></li>
+        <li><a href="#assigned"><i class="bi bi-list-check"></i><span>Topshiriqlar</span></a></li>
+        <li><a href="#map"><i class="bi bi-map"></i><span>Xarita</span></a></li>
+        <li><a href="#history"><i class="bi bi-clock-history"></i><span>Tarix</span></a></li>
+        <li><a href="{% url 'accounts:profile' %}"><i class="bi bi-person-circle"></i><span>Profil</span></a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-logout-btn"><i class="bi bi-box-arrow-right"></i> Chiqish</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+
+    <!-- Top Bar -->
+    <div class="dashboard-topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle"><i class="bi bi-list"></i></button>
+      <div class="topbar-title">
+        <h1 class="dashboard-page-title">Haydovchi Kabineti</h1>
+        <p class="dashboard-breadcrumb">Xodim ID: <strong>{{ driver.employee_id|default:"—" }}</strong></p>
+      </div>
+    </div>
+
+    <!-- Driver Stats -->
+    <div class="dashboard-stats-row">
+      <div class="dash-stat-card glass-card">
+        <div class="dash-stat-icon dash-stat-icon--blue"><i class="bi bi-truck"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.assigned }}</p>
+          <p class="dash-stat-label">Topshiriqlar</p>
+        </div>
+      </div>
+      <div class="dash-stat-card glass-card">
+        <div class="dash-stat-icon dash-stat-icon--green"><i class="bi bi-check-circle"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.completed_today }}</p>
+          <p class="dash-stat-label">Bugun bajarilgan</p>
+        </div>
+      </div>
+      <div class="dash-stat-card glass-card">
+        <div class="dash-stat-icon dash-stat-icon--silver"><i class="bi bi-trophy"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.total_deliveries }}</p>
+          <p class="dash-stat-label">Jami yetkazishlar</p>
+        </div>
+      </div>
+      <div class="dash-stat-card glass-card">
+        <div class="dash-stat-icon dash-stat-icon--gold"><i class="bi bi-star-fill"></i></div>
+        <div class="dash-stat-body">
+          <p class="dash-stat-value">{{ stats.rating }}/5.0</p>
+          <p class="dash-stat-label">Reyting</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Driver Info Card -->
+    {% if driver %}
+    <div class="glass-card driver-info-card" data-gsap="fade-up">
+      <div class="driver-info-grid">
+        <div class="driver-info-item">
+          <span class="di-label">Litsenziya</span>
+          <span class="di-value">{{ driver.license_number }}</span>
+        </div>
+        <div class="driver-info-item">
+          <span class="di-label">Litsenziya turi</span>
+          <span class="di-value">{{ driver.get_license_type_display }}</span>
+        </div>
+        <div class="driver-info-item">
+          <span class="di-label">Litsenziya muddati</span>
+          <span class="di-value">{{ driver.license_expiry|date:"M d, Y" }}</span>
+        </div>
+        <div class="driver-info-item">
+          <span class="di-label">Joriy holat</span>
+          <span class="di-value status-badge-sm status-{{ driver.status }}">{{ driver.get_status_display }}</span>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Route Map -->
+    <div class="dashboard-section glass-card" id="map" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-map"></i> Xarita</h3>
+        {% if driver and driver.current_location %}
+        <span class="location-live"><span class="live-dot"></span>{{ driver.current_location }}</span>
+        {% endif %}
+      </div>
+      <div id="driver-map" style="height:360px; border-radius:10px; overflow:hidden;"></div>
+    </div>
+
+    <!-- Assigned Shipments -->
+    <div class="dashboard-section glass-card" id="assigned" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-list-check"></i> Topshiriqlar</h3>
+        <span class="dash-badge">{{ stats.assigned }}</span>
+      </div>
+      <div class="assigned-shipments-list">
+        {% for s in assigned_shipments %}
+        <div class="assigned-shipment-card glass-card">
+          <div class="assigned-header">
+            <div>
+              <p class="assigned-tracking">{{ s.tracking_number }}</p>
+              <p class="assigned-order">Order: {{ s.order.order_number }}</p>
+            </div>
+            <span class="status-badge-sm status-{{ s.status }}">{{ s.get_status_display }}</span>
+          </div>
+          <div class="assigned-route">
+            <div class="route-point">
+              <i class="bi bi-geo-alt"></i>
+              <div>
+                <p class="route-point-label">Yuk olish</p>
+                <p class="route-point-addr">{{ s.order.pickup_address }}, {{ s.order.pickup_city }}, {{ s.order.pickup_country }}</p>
+                <p class="route-point-contact">{{ s.order.pickup_name }} · {{ s.order.pickup_phone }}</p>
+              </div>
+            </div>
+            <div class="route-connector-line"></div>
+            <div class="route-point">
+              <i class="bi bi-geo-alt-fill"></i>
+              <div>
+                <p class="route-point-label">Yetkazish</p>
+                <p class="route-point-addr">{{ s.order.delivery_address }}, {{ s.order.delivery_city }}, {{ s.order.delivery_country }}</p>
+                <p class="route-point-contact">{{ s.order.delivery_name }} · {{ s.order.delivery_phone }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="assigned-meta">
+            <span><i class="bi bi-box-seam"></i> {{ s.order.weight_kg }} kg</span>
+            <span><i class="bi bi-layers"></i> {{ s.order.pieces }} dona</span>
+            {% if s.order.is_fragile %}<span class="flag-tag"><i class="bi bi-exclamation-diamond"></i> Mo'rt</span>{% endif %}
+            {% if s.order.is_hazardous %}<span class="flag-tag flag-tag--red"><i class="bi bi-radioactive"></i> Hazmat</span>{% endif %}
+          </div>
+          {% if s.order.special_instructions %}
+          <div class="assigned-notes"><i class="bi bi-info-circle"></i> {{ s.order.special_instructions }}</div>
+          {% endif %}
+        </div>
+        {% empty %}
+        <div class="empty-state"><i class="bi bi-inbox"></i><p>No shipments assigned at this time.</p></div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="dashboard-section glass-card" id="history" data-gsap="fade-up">
+      <div class="dash-section-header">
+        <h3><i class="bi bi-clock-history"></i> Recent Updates</h3>
+      </div>
+      <div class="activity-list">
+        {% for event in recent_history %}
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div class="activity-content">
+            <p class="activity-title">{{ event.shipment.tracking_number }} — {{ event.get_status_display }}</p>
+            <p class="activity-loc"><i class="bi bi-geo-alt"></i> {{ event.location }}</p>
+            <p class="activity-time">{{ event.created_at|timesince }} ago</p>
+          </div>
+        </div>
+        {% empty %}
+        <div class="empty-state"><i class="bi bi-activity"></i><p>No recent activity.</p></div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const driverLat = {{ driver.latitude|default:"20" }};
+  const driverLng = {{ driver.longitude|default:"0" }};
+  const map = L.map('driver-map', { center: [driverLat, driverLng], zoom: driverLat !== 20 ? 10 : 2, scrollWheelZoom: false });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; CARTO',
+  }).addTo(map);
+  if (driverLat !== 20) {
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="width:20px;height:20px;background:#C0C0C0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px rgba(192,192,192,0.9);"></div>',
+      iconSize: [20, 20], iconAnchor: [10, 10],
+    });
+    L.marker([driverLat, driverLng], { icon })
+      .addTo(map)
+      .bindPopup('<strong>Your Current Location</strong>').openPopup();
+  }
+});
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+  document.querySelector('.dashboard-sidebar').classList.toggle('open');
+});
+</script>
+{% endblock %}

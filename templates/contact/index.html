@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static humanize %}
+
+{% block body_class %}contact-page{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero--short" style="background-image:url('{% static 'images/logistics-hero.svg' %}')">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label light">Bog'lanish</div>
+    <h1 class="page-hero-title" data-gsap="headline">Biz bilan <em>bog'laning</em></h1>
+    <p class="page-hero-sub" data-gsap="fade-up" data-delay="0.4">24 soat ichida javob beramiz.</p>
+  </div>
+</section>
+
+<section class="contact-section section-padding">
+  <div class="container-xl">
+    <div class="contact-grid">
+
+      <!-- Contact Info -->
+      <div class="contact-info-col" data-gsap="slide-right">
+        <div class="contact-info-wrap">
+          <div class="section-label">Aloqa</div>
+          <h2 class="section-title">Keling <br/><em>Suhbatlashamiz</em></h2>
+          <p class="contact-intro">Yuk tashish narxi, texnik yordam yoki hamkorlik bo'yicha savollaringiz bo'lsa, jamoamiz yordam berishga tayyor.</p>
+
+          <div class="contact-details">
+            <div class="contact-detail-item glass-card">
+              <div class="contact-detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <div>
+                <h4>Bosh ofis</h4>
+                <p>Toshkent logistika markazi<br/>Toshkent, O'zbekiston</p>
+              </div>
+            </div>
+            <div class="contact-detail-item glass-card">
+              <div class="contact-detail-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <h4>Telefon</h4>
+                <p>+1 (800) LOGIX-00<br/>+1 (212) 555-0100</p>
+              </div>
+            </div>
+            <div class="contact-detail-item glass-card">
+              <div class="contact-detail-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <h4>Elektron pochta</h4>
+                <p>hello@logix.com<br/>support@logix.com</p>
+              </div>
+            </div>
+            <div class="contact-detail-item glass-card">
+              <div class="contact-detail-icon"><i class="bi bi-clock-fill"></i></div>
+              <div>
+                <h4>Ish vaqti</h4>
+                <p>24/7 tezkor boshqaruv markazi<br/>Dush–Jum: 8:00–18:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-col" data-gsap="slide-left">
+        <div class="contact-form-card glass-card">
+          <h3 class="contact-form-title">Bizga xabar yuboring</h3>
+
+          {% if messages %}
+          {% for message in messages %}
+          <div class="logix-alert logix-alert-{{ message.tags }}">
+            <i class="bi bi-check-circle"></i>
+            {{ message }}
+          </div>
+          {% endfor %}
+          {% endif %}
+
+          <form method="post" action="{% url 'content:contact' %}" novalidate>
+            {% csrf_token %}
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">To'liq ism *</label>
+                {{ form.name }}
+                {% if form.name.errors %}<span class="form-error">{{ form.name.errors.0 }}</span>{% endif %}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email manzil *</label>
+                {{ form.email }}
+                {% if form.email.errors %}<span class="form-error">{{ form.email.errors.0 }}</span>{% endif %}
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Telefon raqam</label>
+                {{ form.phone }}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kompaniya</label>
+                {{ form.company }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mavzu *</label>
+              {{ form.subject }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Xabar *</label>
+              {{ form.message }}
+              {% if form.message.errors %}<span class="form-error">{{ form.message.errors.0 }}</span>{% endif %}
+            </div>
+            <button type="submit" class="btn-calc-submit">
+              <i class="bi bi-send"></i>
+              Xabarni yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Office Map -->
+    <div class="contact-map-wrap glass-card" data-gsap="fade-up" style="margin-top:4rem;">
+      <div id="contact-map" style="height: 400px; border-radius: 12px;"></div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.getElementById('contact-map')) {
+    const map = L.map('contact-map', { center: [40.7128, -74.0060], zoom: 13, scrollWheelZoom: false });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    }).addTo(map);
+    const hqIcon = L.divIcon({
+      className: '',
+      html: '<div style="width:18px;height:18px;background:#C0C0C0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px rgba(192,192,192,0.9);"></div>',
+      iconSize: [18, 18], iconAnchor: [9, 9],
+    });
+    L.marker([40.7128, -74.0060], { icon: hqIcon })
+      .addTo(map)
+      .bindPopup('<strong>LogiX Global HQ</strong><br/>1 Logistics Avenue, New York').openPopup();
+  }
+});
+</script>
+{% endblock %}
